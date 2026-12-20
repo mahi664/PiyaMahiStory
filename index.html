@@ -455,6 +455,28 @@ body[data-theme] .welcome-flower{color:var(--theme-accent2)!important}
 .theme-options-ten .theme-swatch{width:24px!important;height:24px!important}
 }
 
+/* v3 stationery illustration + robust live palette */
+.envelope-button{width:min(470px,91vw)!important;height:clamp(240px,34vw,315px)!important;margin:0 auto 14px!important;filter:drop-shadow(0 30px 25px rgba(58,39,29,.18))!important;perspective:1400px!important}
+.envelope-art{display:block;width:100%;height:100%;overflow:visible}
+.envelope-art .letter-sheet{transform-origin:50% 90%;transition:transform 1.05s cubic-bezier(.18,.75,.24,1)}
+.envelope-art .envelope-shell{transform-origin:50% 35%;transition:transform .85s cubic-bezier(.2,.7,.25,1)}
+.envelope-art .envelope-top-flap{transform-origin:50% 0%;transition:transform .8s cubic-bezier(.2,.7,.25,1)}
+.envelope-button.opening .envelope-art .envelope-top-flap{transform:rotateX(178deg);opacity:.96}
+.envelope-button.opening .envelope-art .letter-sheet{transform:translateY(-135px) rotate(-1.2deg)}
+.envelope-button.opening .envelope-art .wax-stamp{opacity:0;transform:scale(.65);transform-origin:50% 62%;transition:all .28s ease}
+.envelope-button:focus-visible{outline:2px solid var(--theme-gold);outline-offset:8px;border-radius:12px}
+body[data-theme="pearl-ivory"] #welcome{background:radial-gradient(ellipse at 50% 30%,#fffdf8 0%,#faf4ea 68%,#eee2d2 100%)!important}
+body[data-theme="champagne-blush"] #welcome{background:radial-gradient(ellipse at 50% 30%,#fffaf6 0%,#fbf0e9 68%,#f0dcd3 100%)!important}
+body[data-theme="rose-quartz"] #welcome{background:radial-gradient(ellipse at 50% 30%,#fff9fa 0%,#f9edf0 68%,#efdce3 100%)!important}
+body[data-theme="powder-blue"] #welcome{background:radial-gradient(ellipse at 50% 30%,#fbfdff 0%,#edf4f8 68%,#dce9f0 100%)!important}
+body[data-theme="sage-gold"] #welcome{background:radial-gradient(ellipse at 50% 30%,#fcfdf7 0%,#eff3e9 68%,#e0e8d9 100%)!important}
+body[data-theme="lavender-mist"] #welcome{background:radial-gradient(ellipse at 50% 30%,#fdfbff 0%,#f2eff8 68%,#e5dff0 100%)!important}
+body[data-theme="peach-blossom"] #welcome{background:radial-gradient(ellipse at 50% 30%,#fffaf4 0%,#fbf0e7 68%,#f2dfd1 100%)!important}
+body[data-theme="marigold-silk"] #welcome{background:radial-gradient(ellipse at 50% 30%,#fffdf2 0%,#fbf4df 68%,#efe2bd 100%)!important}
+body[data-theme="mint-pearl"] #welcome{background:radial-gradient(ellipse at 50% 30%,#fbfffc 0%,#edf5f0 68%,#dcebe4 100%)!important}
+body[data-theme="coral-sunset"] #welcome{background:radial-gradient(ellipse at 50% 30%,#fffaf6 0%,#fff0e9 68%,#f1dcd4 100%)!important}
+@media(max-width:760px){.envelope-button{width:min(390px,94vw)!important;height:clamp(215px,29svh,260px)!important;margin-bottom:8px!important}.envelope-art{transform:scale(1.02)}.envelope-button.opening .envelope-art .letter-sheet{transform:translateY(-112px) rotate(-1deg)}}
+
 </style>
 </head>
 <body class="invitation-cover" data-theme="pearl-ivory">
@@ -463,13 +485,52 @@ body[data-theme] .welcome-flower{color:var(--theme-accent2)!important}
       <div class="welcome-overline">A LITTLE STORY CALLED</div>
       <div class="welcome-brand">Piyamahi</div>
       <div class="welcome-names">MAHESH <span>♡</span> PRIYA</div>
-      <button class="envelope-button" id="openInvitation" type="button" aria-label="Open the Piyamahi invitation">
-        <span class="envelope-shadow"></span>
-        <span class="letter"><span class="letter-mark">P<span>♡</span>M</span><span class="letter-copy">Our story<br>begins here</span></span>
-        <span class="envelope-back"></span>
-        <span class="envelope-front"></span>
-        <span class="envelope-flap"></span>
-        <span class="wax-seal">P<span>♡</span>M</span>
+      <button class="envelope-button" id="openInvitation" type="button" aria-label="Break the wax seal and open the Piyamahi invitation">
+        <svg class="envelope-art" viewBox="0 0 520 330" role="img" aria-label="A handcrafted luxury wedding invitation envelope with a wax seal">
+          <defs>
+            <linearGradient id="paperEdge" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fffdf8"/><stop offset="1" stop-color="#c9b69d"/></linearGradient>
+            <linearGradient id="envelopeBody" x1="0" y1="0" x2="0.9" y2="1"><stop stop-color="var(--theme-envelope-back)"/><stop offset=".52" stop-color="var(--theme-envelope-front)"/><stop offset="1" stop-color="var(--theme-envelope-back)"/></linearGradient>
+            <linearGradient id="envelopeFlap" x1="0" y1="0" x2="1" y2="1"><stop stop-color="var(--theme-envelope-flap)"/><stop offset=".55" stop-color="var(--theme-envelope-front)"/><stop offset="1" stop-color="var(--theme-envelope-flap)"/></linearGradient>
+            <radialGradient id="wax" cx="32%" cy="24%" r="78%"><stop stop-color="var(--theme-accent2)"/><stop offset=".48" stop-color="var(--theme-seal)"/><stop offset="1" stop-color="color-mix(in srgb,var(--theme-seal),#321b26 25%)"/></radialGradient>
+            <linearGradient id="goldFoil" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff0c5"/><stop offset=".4" stop-color="var(--theme-gold)"/><stop offset=".7" stop-color="#fff0c5"/><stop offset="1" stop-color="#9a713e"/></linearGradient>
+            <filter id="sealShadow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur in="SourceAlpha" stdDeviation="5"/><feOffset dy="5"/><feComponentTransfer><feFuncA type="linear" slope=".32"/></feComponentTransfer><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+            <filter id="letterShadow" x="-30%" y="-30%" width="160%" height="170%"><feGaussianBlur in="SourceAlpha" stdDeviation="7"/><feOffset dy="7"/><feComponentTransfer><feFuncA type="linear" slope=".18"/></feComponentTransfer><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+            <pattern id="cottonGrain" width="7" height="7" patternUnits="userSpaceOnUse"><path d="M0 2h2M4 6h1" stroke="#806a55" stroke-opacity=".12" stroke-width=".55"/></pattern>
+          </defs>
+          <ellipse cx="260" cy="302" rx="205" ry="17" fill="#6e5140" opacity=".13"/>
+          <g class="letter-sheet" filter="url(#letterShadow)">
+            <rect x="78" y="12" width="364" height="286" rx="3" fill="url(#paperEdge)" stroke="var(--theme-gold)" stroke-opacity=".7"/>
+            <rect x="88" y="22" width="344" height="266" fill="var(--theme-paper)" stroke="var(--theme-line)" stroke-width="1"/>
+            <path d="M103 37h314v236H103z" fill="none" stroke="var(--theme-gold)" stroke-opacity=".32"/>
+            <text x="260" y="88" text-anchor="middle" fill="var(--theme-gold)" font-family="Georgia,serif" font-size="11" letter-spacing="4">THE WEDDING INVITATION</text>
+            <text x="260" y="151" text-anchor="middle" fill="var(--theme-accent)" font-family="Georgia,serif" font-style="italic" font-size="42">Piyamahi</text>
+            <path d="M195 169h130" stroke="url(#goldFoil)" stroke-width="1.5"/>
+            <text x="260" y="197" text-anchor="middle" fill="var(--theme-ink)" font-family="Georgia,serif" font-size="13" letter-spacing="2">MAHESH  ♡  PRIYA</text>
+            <text x="260" y="247" text-anchor="middle" fill="var(--theme-muted)" font-family="Georgia,serif" font-style="italic" font-size="14">Our forever begins here</text>
+          </g>
+          <g class="envelope-shell">
+            <rect x="27" y="83" width="466" height="220" rx="7" fill="#7d6250" opacity=".12" transform="rotate(-1 260 190)"/>
+            <rect x="35" y="74" width="450" height="226" rx="5" fill="url(#envelopeBody)" stroke="var(--theme-gold)" stroke-opacity=".55" stroke-width="1.5"/>
+            <rect x="42" y="81" width="436" height="212" rx="3" fill="url(#cottonGrain)" opacity=".55"/>
+            <path d="M36 78L260 226 484 78" fill="none" stroke="rgba(255,255,255,.32)" stroke-width="1.5"/>
+            <path d="M36 297L202 168 260 226 318 168 484 297" fill="none" stroke="rgba(91,58,48,.18)" stroke-width="1.2"/>
+            <path d="M36 78L260 226 484 78V295H36Z" fill="url(#envelopeBody)" stroke="var(--theme-gold)" stroke-opacity=".3"/>
+            <path d="M36 78L260 226 484 78" fill="none" stroke="rgba(255,255,255,.45)" stroke-width="2"/>
+            <path d="M36 295L202 168 260 226 318 168 484 295" fill="none" stroke="rgba(255,255,255,.18)" stroke-width="1.2"/>
+            <path d="M36 78L260 226 484 78" fill="none" stroke="var(--theme-envelope-flap)" stroke-width="1.5"/>
+            <path d="M36 78H484L260 236Z" fill="url(#envelopeFlap)" stroke="var(--theme-gold)" stroke-opacity=".38" stroke-width="1.2" class="envelope-top-flap"/>
+            <path d="M50 88H470L260 226Z" fill="none" stroke="rgba(255,255,255,.3)" stroke-width="1"/>
+            <path d="M260 226L36 78M260 226L484 78" stroke="rgba(255,255,255,.2)" stroke-width="1"/>
+            <path d="M44 285H476" stroke="url(#goldFoil)" stroke-width="1.3" opacity=".8"/>
+            <g class="wax-stamp" filter="url(#sealShadow)">
+              <path d="M260 181c8-12 24-16 39-9 13 6 21 20 19 35-2 14-14 26-29 29-15 3-31-4-38-17-8-13-5-29 9-38Z" fill="url(#wax)" stroke="url(#goldFoil)" stroke-width="3"/>
+              <circle cx="260" cy="210" r="26" fill="none" stroke="#fff0d1" stroke-opacity=".62" stroke-width="1.2"/>
+              <text x="260" y="205" text-anchor="middle" fill="#fff4df" font-family="Georgia,serif" font-style="italic" font-size="16">P</text>
+              <text x="260" y="218" text-anchor="middle" fill="#fff4df" font-family="Georgia,serif" font-size="10">♡</text>
+              <text x="260" y="232" text-anchor="middle" fill="#fff4df" font-family="Georgia,serif" font-style="italic" font-size="16">M</text>
+            </g>
+          </g>
+        </svg>
       </button>
       <p class="welcome-tagline">Because some hearts are destined to meet —<br>not by chance, but by divine design.</p>
       <button class="open-hint" id="openHint" type="button">OPEN OUR STORY <span>↗</span></button>
@@ -499,7 +560,15 @@ const envelope=document.getElementById('openInvitation');
 const openHint=document.getElementById('openHint');
 let opening=false;
 let selectedTheme='pearl-ivory';
-document.querySelectorAll('[data-theme-choice]').forEach(button=>button.addEventListener('click',()=>{selectedTheme=button.dataset.themeChoice;document.body.dataset.theme=selectedTheme;document.querySelectorAll('[data-theme-choice]').forEach(item=>{const active=item===button;item.classList.toggle('active',active);item.setAttribute('aria-pressed',String(active));});}));
+function applyPiyamahiTheme(theme){
+ selectedTheme=theme;
+ document.documentElement.dataset.theme=theme;
+ document.body.dataset.theme=theme;
+ document.documentElement.style.setProperty('--theme-bg',getComputedStyle(document.body).getPropertyValue('--theme-bg'));
+ document.querySelectorAll('[data-theme-choice]').forEach(item=>{const active=item.dataset.themeChoice===theme;item.classList.toggle('active',active);item.setAttribute('aria-pressed',String(active));});
+}
+document.querySelectorAll('[data-theme-choice]').forEach(button=>button.addEventListener('click',()=>applyPiyamahiTheme(button.dataset.themeChoice)));
+applyPiyamahiTheme(selectedTheme);
 function openPiyamahi(){
  if(opening)return;
  opening=true;
