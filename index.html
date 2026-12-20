@@ -401,9 +401,63 @@ body[data-theme] footer{border-color:var(--theme-line);color:var(--theme-muted)}
 .theme-picker-heading span{font-size:7px}
 .theme-picker-heading small{font-size:11px}
 }
+/* Piyamahi v2 — enforce one coherent palette across cover, stationery and story */
+body[data-theme="pearl-ivory"]{--theme-bg:#faf4ea;--theme-paper:#fffdf8;--theme-ink:#6f4937;--theme-muted:#6f4937;--theme-accent:#b98b50;--theme-accent2:#b98b50;--theme-gold:#c9a66e;--theme-line:#c9a66e;--theme-envelope-back:#d8bda0;--theme-envelope-front:#f0dfc8;--theme-envelope-flap:#fff2df;--theme-seal:#9a4d43;}
+body[data-theme="champagne-blush"]{--theme-bg:#fbf0e9;--theme-paper:#fffaf6;--theme-ink:#8b5552;--theme-muted:#8b5552;--theme-accent:#c08a70;--theme-accent2:#c08a70;--theme-gold:#d2a77a;--theme-line:#d2a77a;--theme-envelope-back:#d9aaa1;--theme-envelope-front:#f1cfc5;--theme-envelope-flap:#fbe4da;--theme-seal:#a94e59;}
+body[data-theme="rose-quartz"]{--theme-bg:#f9edf0;--theme-paper:#fff9fa;--theme-ink:#86495e;--theme-muted:#86495e;--theme-accent:#bd7890;--theme-accent2:#bd7890;--theme-gold:#d4a1ae;--theme-line:#d4a1ae;--theme-envelope-back:#d9a6b5;--theme-envelope-front:#efcbd5;--theme-envelope-flap:#fbe7ec;--theme-seal:#9b3d59;}
+body[data-theme="powder-blue"]{--theme-bg:#edf4f8;--theme-paper:#fbfdff;--theme-ink:#45677e;--theme-muted:#45677e;--theme-accent:#7da9c1;--theme-accent2:#7da9c1;--theme-gold:#c5a46b;--theme-line:#c5a46b;--theme-envelope-back:#a9c3d1;--theme-envelope-front:#c9dce6;--theme-envelope-flap:#e8f2f7;--theme-seal:#587b91;}
+body[data-theme="sage-gold"]{--theme-bg:#eff3e9;--theme-paper:#fcfdf7;--theme-ink:#52664d;--theme-muted:#52664d;--theme-accent:#8fa17d;--theme-accent2:#8fa17d;--theme-gold:#c3a166;--theme-line:#c3a166;--theme-envelope-back:#b5c5aa;--theme-envelope-front:#d4dfc9;--theme-envelope-flap:#edf3e5;--theme-seal:#78845b;}
+body[data-theme="lavender-mist"]{--theme-bg:#f2eff8;--theme-paper:#fdfbff;--theme-ink:#685b83;--theme-muted:#685b83;--theme-accent:#a393bc;--theme-accent2:#a393bc;--theme-gold:#c4a16e;--theme-line:#c4a16e;--theme-envelope-back:#c4b7d7;--theme-envelope-front:#ddd4eb;--theme-envelope-flap:#f1edf8;--theme-seal:#80668f;}
+body[data-theme="peach-blossom"]{--theme-bg:#fbf0e7;--theme-paper:#fffaf4;--theme-ink:#92563f;--theme-muted:#92563f;--theme-accent:#cb8968;--theme-accent2:#cb8968;--theme-gold:#c49a5e;--theme-line:#c49a5e;--theme-envelope-back:#e1b49a;--theme-envelope-front:#f2d1ba;--theme-envelope-flap:#ffead8;--theme-seal:#a95742;}
+body[data-theme="marigold-silk"]{--theme-bg:#fbf4df;--theme-paper:#fffdf2;--theme-ink:#806022;--theme-muted:#806022;--theme-accent:#c28a35;--theme-accent2:#c28a35;--theme-gold:#c99b47;--theme-line:#c99b47;--theme-envelope-back:#e3c17b;--theme-envelope-front:#f2dda7;--theme-envelope-flap:#fff0c9;--theme-seal:#a86c27;}
+body[data-theme="mint-pearl"]{--theme-bg:#edf5f0;--theme-paper:#fbfffc;--theme-ink:#42695d;--theme-muted:#42695d;--theme-accent:#7eae9c;--theme-accent2:#7eae9c;--theme-gold:#c4a56d;--theme-line:#c4a56d;--theme-envelope-back:#a9cdbf;--theme-envelope-front:#cce5da;--theme-envelope-flap:#eaf6ef;--theme-seal:#477e70;}
+body[data-theme="coral-sunset"]{--theme-bg:#fff0e9;--theme-paper:#fffaf6;--theme-ink:#8c5048;--theme-muted:#8c5048;--theme-accent:#cc8270;--theme-accent2:#cc8270;--theme-gold:#c49a67;--theme-line:#c49a67;--theme-envelope-back:#e2aa9c;--theme-envelope-front:#f2c9bc;--theme-envelope-flap:#ffe8df;--theme-seal:#a74e49;}
+body[data-theme]{background:var(--theme-bg)!important;color:var(--theme-ink)!important}
+body[data-theme] #welcome{background:radial-gradient(ellipse at 50% 35%,var(--theme-paper),var(--theme-bg) 78%)!important;color:var(--theme-ink)!important}
+body[data-theme] .welcome-brand,body[data-theme] .welcome-tagline{color:var(--theme-accent)!important}
+body[data-theme] .welcome-overline,body[data-theme] .theme-picker-heading span{color:var(--theme-gold)!important}
+body[data-theme] .welcome-names,body[data-theme] .welcome-foot{color:var(--theme-muted)!important}
+body[data-theme] .open-hint{background:var(--theme-accent)!important;color:var(--theme-paper)!important}
+body[data-theme] .envelope-back{background:linear-gradient(135deg,var(--theme-envelope-back),color-mix(in srgb,var(--theme-envelope-back),#fff 22%))!important}
+body[data-theme] .envelope-front{background:linear-gradient(145deg,var(--theme-envelope-front),color-mix(in srgb,var(--theme-envelope-front),#fff 16%))!important}
+body[data-theme] .envelope-flap{background:linear-gradient(145deg,var(--theme-envelope-flap),color-mix(in srgb,var(--theme-envelope-front),#fff 28%))!important}
+body[data-theme] .letter{background:var(--theme-paper)!important;color:var(--theme-accent)!important;border-color:var(--theme-line)!important}
+body[data-theme] .wax-seal{background:radial-gradient(circle at 30% 25%,color-mix(in srgb,var(--theme-seal),#fff 28%),var(--theme-seal) 72%)!important;border-color:var(--theme-gold)!important;color:#fffaf1!important}
+body[data-theme] .theme-picker{background:var(--theme-paper)!important;border-color:var(--theme-gold)!important;color:var(--theme-ink)!important}
+body[data-theme] .theme-option.active{border-color:var(--theme-accent)!important;background:color-mix(in srgb,var(--theme-accent) 12%,var(--theme-paper))!important}
+body[data-theme] .theme-option{color:var(--theme-ink)!important}
+body[data-theme] .theme-picker-heading small{color:var(--theme-muted)!important}
+body[data-theme] .welcome-flower{color:var(--theme-accent2)!important}
+/* Rebuilt envelope: layered handmade stock, folded triangular pocket, silk cord and sculpted wax */
+.envelope-button{width:min(430px,86vw)!important;height:clamp(205px,30vw,270px)!important;filter:drop-shadow(0 28px 22px rgba(65,45,32,.20))!important;perspective:1200px}
+.envelope-shadow{inset:17px 2px 0!important;background:linear-gradient(145deg,#b6a18a,#8e7964)!important;opacity:.25!important;transform:rotate(-1.7deg)!important;border-radius:7px!important}
+.letter{left:8%!important;top:1%!important;width:84%!important;height:91%!important;z-index:1!important;border:1px solid var(--theme-line)!important;box-shadow:inset 0 0 0 7px var(--theme-paper),inset 0 0 0 8px var(--theme-line),0 7px 20px rgba(68,48,31,.12)!important}
+.letter:before{content:"✧  P I Y A M A H I  ✧"!important;position:absolute!important;top:17px!important;left:0!important;width:100%!important;text-align:center!important;font:8px "DM Sans"!important;letter-spacing:.24em!important;color:var(--theme-gold)!important}
+.letter:after{content:"MAHESH  ♡  PRIYA"!important;position:absolute!important;bottom:15px!important;right:0!important;width:100%!important;text-align:center!important;font:8px "DM Sans"!important;letter-spacing:.18em!important;color:var(--theme-gold)!important}
+.letter-mark{font:italic 42px "Cormorant Garamond"!important;letter-spacing:.12em!important}
+.letter-copy{font:italic 16px "Cormorant Garamond"!important}
+.envelope-back{inset:13% 0 0!important;border-radius:5px!important;z-index:2!important;overflow:hidden!important}
+.envelope-back:before{content:""!important;position:absolute!important;inset:9px!important;border:1px solid rgba(255,255,255,.5)!important;border-radius:3px!important;background:repeating-linear-gradient(115deg,rgba(255,255,255,.08) 0 1px,transparent 1px 5px)!important}
+.envelope-back:after{content:""!important;position:absolute!important;z-index:5!important;left:-2%;right:-2%!important;top:49%!important;height:5px!important;background:linear-gradient(180deg,#fff0c9,#bd8b43 42%,#f9e2ac 75%,#9e7139)!important;box-shadow:0 2px 3px rgba(70,45,22,.2)!important}
+.envelope-front{inset:13% 0 0!important;z-index:3!important;clip-path:polygon(0 0,50% 57%,100% 0,100% 100%,0 100%)!important}
+.envelope-front:before{content:""!important;position:absolute!important;inset:0!important;clip-path:inherit!important;background:linear-gradient(32deg,transparent 49.6%,rgba(255,255,255,.5) 50%,transparent 50.5%),linear-gradient(-32deg,transparent 49.6%,rgba(90,65,44,.14) 50%,transparent 50.5%),repeating-linear-gradient(0deg,rgba(90,65,44,.025) 0 1px,transparent 1px 4px)!important}
+.envelope-flap{top:13%!important;height:61%!important;z-index:4!important;transform-origin:top center!important;clip-path:polygon(0 0,100% 0,50% 100%)!important;filter:drop-shadow(0 5px 4px rgba(72,48,28,.13))}
+.wax-seal{z-index:6!important;top:56%!important;width:72px!important;height:72px!important;border:4px double var(--theme-gold)!important;box-shadow:0 5px 12px rgba(55,32,28,.28),inset 0 2px 3px rgba(255,255,255,.3),inset 0 -4px 8px rgba(55,20,30,.2)!important;font-size:18px!important}
+.wax-seal:before{content:""!important;position:absolute!important;inset:7px!important;border:1px solid rgba(255,235,195,.72)!important;border-radius:50%!important}
+.envelope-button.opening .envelope-flap{transform:rotateX(180deg)!important;z-index:0!important}
+.envelope-button.opening .letter{transform:translateY(-120px) rotate(-1deg)!important}
+@media(max-width:760px){
+.envelope-button{width:min(370px,88vw)!important;height:clamp(180px,24svh,220px)!important;margin-bottom:10px!important}
+.wax-seal{width:62px!important;height:62px!important}
+.letter-mark{font-size:34px!important}
+.theme-options-ten{grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:2px!important}
+.theme-options-ten .theme-option{font-size:7px!important;padding:4px 1px!important}
+.theme-options-ten .theme-swatch{width:24px!important;height:24px!important}
+}
+
 </style>
 </head>
-<body class="invitation-cover" data-theme="timeless-burgundy">
+<body class="invitation-cover" data-theme="pearl-ivory">
   <div class="welcome" id="welcome" role="dialog" aria-modal="true" aria-label="Open the Piyamahi story">
     <div class="welcome-inner">
       <div class="welcome-overline">A LITTLE STORY CALLED</div>
@@ -424,16 +478,16 @@ body[data-theme] footer{border-color:var(--theme-line);color:var(--theme-muted)}
     <div class="theme-picker" aria-label="Choose invitation colour theme">
       <div class="theme-picker-heading"><span>PIYAMAHI PALETTE COLLECTION</span><small>Ten lighter moods. One love story.</small></div>
       <div class="theme-options theme-options-ten">
-        <button class="theme-option active" type="button" data-theme-choice="pearl-ivory" aria-label="PEARL theme" aria-pressed="true"><span class="theme-swatch pearl"></span><span>PEARL</span></button>
-        <button class="theme-option" type="button" data-theme-choice="champagne-blush" aria-label="BLUSH theme" aria-pressed="false"><span class="theme-swatch champagne"></span><span>BLUSH</span></button>
-        <button class="theme-option" type="button" data-theme-choice="rose-quartz" aria-label="ROSE theme" aria-pressed="false"><span class="theme-swatch rose"></span><span>ROSE</span></button>
-        <button class="theme-option" type="button" data-theme-choice="powder-blue" aria-label="SKY theme" aria-pressed="false"><span class="theme-swatch blue"></span><span>SKY</span></button>
-        <button class="theme-option" type="button" data-theme-choice="sage-gold" aria-label="SAGE theme" aria-pressed="false"><span class="theme-swatch sage"></span><span>SAGE</span></button>
-        <button class="theme-option" type="button" data-theme-choice="lavender-mist" aria-label="LAVENDER theme" aria-pressed="false"><span class="theme-swatch lavender"></span><span>LAVENDER</span></button>
-        <button class="theme-option" type="button" data-theme-choice="peach-blossom" aria-label="PEACH theme" aria-pressed="false"><span class="theme-swatch peach"></span><span>PEACH</span></button>
-        <button class="theme-option" type="button" data-theme-choice="marigold-silk" aria-label="MARIGOLD theme" aria-pressed="false"><span class="theme-swatch marigold"></span><span>MARIGOLD</span></button>
-        <button class="theme-option" type="button" data-theme-choice="mint-pearl" aria-label="MINT theme" aria-pressed="false"><span class="theme-swatch mint"></span><span>MINT</span></button>
-        <button class="theme-option" type="button" data-theme-choice="coral-sunset" aria-label="CORAL theme" aria-pressed="false"><span class="theme-swatch coral"></span><span>CORAL</span></button>
+        <button class="theme-option active" type="button" data-theme-choice="pearl-ivory" aria-label="PEARL theme" aria-pressed="true"><span class="theme-swatch pearl" style="background:linear-gradient(135deg,#faf4ea 0 48%,#b98b50 49% 100%)"></span><span>PEARL</span></button>
+        <button class="theme-option" type="button" data-theme-choice="champagne-blush" aria-label="BLUSH theme" aria-pressed="false"><span class="theme-swatch champagne" style="background:linear-gradient(135deg,#fbf0e9 0 48%,#c08a70 49% 100%)"></span><span>BLUSH</span></button>
+        <button class="theme-option" type="button" data-theme-choice="rose-quartz" aria-label="ROSE theme" aria-pressed="false"><span class="theme-swatch rose" style="background:linear-gradient(135deg,#f9edf0 0 48%,#bd7890 49% 100%)"></span><span>ROSE</span></button>
+        <button class="theme-option" type="button" data-theme-choice="powder-blue" aria-label="SKY theme" aria-pressed="false"><span class="theme-swatch blue" style="background:linear-gradient(135deg,#edf4f8 0 48%,#7da9c1 49% 100%)"></span><span>SKY</span></button>
+        <button class="theme-option" type="button" data-theme-choice="sage-gold" aria-label="SAGE theme" aria-pressed="false"><span class="theme-swatch sage" style="background:linear-gradient(135deg,#eff3e9 0 48%,#8fa17d 49% 100%)"></span><span>SAGE</span></button>
+        <button class="theme-option" type="button" data-theme-choice="lavender-mist" aria-label="LAVENDER theme" aria-pressed="false"><span class="theme-swatch lavender" style="background:linear-gradient(135deg,#f2eff8 0 48%,#a393bc 49% 100%)"></span><span>LAVENDER</span></button>
+        <button class="theme-option" type="button" data-theme-choice="peach-blossom" aria-label="PEACH theme" aria-pressed="false"><span class="theme-swatch peach" style="background:linear-gradient(135deg,#fbf0e7 0 48%,#cb8968 49% 100%)"></span><span>PEACH</span></button>
+        <button class="theme-option" type="button" data-theme-choice="marigold-silk" aria-label="MARIGOLD theme" aria-pressed="false"><span class="theme-swatch marigold" style="background:linear-gradient(135deg,#fbf4df 0 48%,#c28a35 49% 100%)"></span><span>MARIGOLD</span></button>
+        <button class="theme-option" type="button" data-theme-choice="mint-pearl" aria-label="MINT theme" aria-pressed="false"><span class="theme-swatch mint" style="background:linear-gradient(135deg,#edf5f0 0 48%,#7eae9c 49% 100%)"></span><span>MINT</span></button>
+        <button class="theme-option" type="button" data-theme-choice="coral-sunset" aria-label="CORAL theme" aria-pressed="false"><span class="theme-swatch coral" style="background:linear-gradient(135deg,#fff0e9 0 48%,#cc8270 49% 100%)"></span><span>CORAL</span></button>
       </div>
     </div>
     <span class="welcome-flower flower-a">✿</span><span class="welcome-flower flower-b">❀</span>
