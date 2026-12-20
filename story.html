@@ -246,9 +246,71 @@ html,body{width:100%;max-width:100%;overflow-x:hidden}
 #welcome .welcome-tagline{font-size:18px;margin-bottom:10px}
 #welcome .welcome-foot{margin-top:8px}
 }
+
+/* Live Piyamahi palette system */
+:root{--theme-bg:#f5e9dc;--theme-paper:#fff9f0;--theme-ink:#432522;--theme-muted:#866d60;--theme-accent:#7d2638;--theme-accent2:#a64e56;--theme-gold:#bd9253;--theme-line:#dfcbb4;--theme-envelope-back:#a95c60;--theme-envelope-front:#c27c76;--theme-envelope-flap:#d49a8b;--theme-seal:#7d2638}
+body[data-theme="midnight-noir"]{--theme-bg:#171411;--theme-paper:#29211d;--theme-ink:#f4e7d6;--theme-muted:#c3aa97;--theme-accent:#c47a50;--theme-accent2:#e0a276;--theme-gold:#d8a765;--theme-line:#6e4b39;--theme-envelope-back:#714333;--theme-envelope-front:#a05d42;--theme-envelope-flap:#c1845d;--theme-seal:#8e3f2c}
+body[data-theme="royal-midnight"]{--theme-bg:#0d1425;--theme-paper:#1b263d;--theme-ink:#f4eadb;--theme-muted:#b9b6bd;--theme-accent:#c69a5b;--theme-accent2:#e1bd7a;--theme-gold:#e7bd70;--theme-line:#4e5265;--theme-envelope-back:#8d3b48;--theme-envelope-front:#b65b63;--theme-envelope-flap:#d18b83;--theme-seal:#7c2338}
+body[data-theme="emerald-heritage"]{--theme-bg:#081c16;--theme-paper:#173329;--theme-ink:#f3ead7;--theme-muted:#b5bda9;--theme-accent:#d1a65c;--theme-accent2:#e4c47f;--theme-gold:#e5bd70;--theme-line:#4e6654;--theme-envelope-back:#174a3a;--theme-envelope-front:#23624b;--theme-envelope-flap:#39775a;--theme-seal:#9b7130}
+body[data-theme="timeless-burgundy"]{--theme-bg:#f5e9dc;--theme-paper:#fff9f0;--theme-ink:#432522;--theme-muted:#866d60;--theme-accent:#7d2638;--theme-accent2:#a64e56;--theme-gold:#bd9253;--theme-line:#dfcbb4;--theme-envelope-back:#a95c60;--theme-envelope-front:#c27c76;--theme-envelope-flap:#d49a8b;--theme-seal:#7d2638}
+body[data-theme="terracotta-romance"]{--theme-bg:#f0dfcc;--theme-paper:#fff4e6;--theme-ink:#512c25;--theme-muted:#8c6b59;--theme-accent:#984535;--theme-accent2:#c16b55;--theme-gold:#b67d43;--theme-line:#d9b99b;--theme-envelope-back:#a44d3e;--theme-envelope-front:#c66d55;--theme-envelope-flap:#df9678;--theme-seal:#87352d}
+body[data-theme]{background:var(--theme-bg);color:var(--theme-ink)}
+body[data-theme] #welcome{background:radial-gradient(ellipse at 50% 35%,var(--theme-paper),var(--theme-bg) 72%)!important;color:var(--theme-ink)}
+body[data-theme] .welcome-brand{color:var(--theme-accent)}
+body[data-theme] .welcome-overline,body[data-theme] .welcome-inner:before,body[data-theme] .welcome-inner:after{color:var(--theme-gold)}
+body[data-theme] .welcome-names,body[data-theme] .welcome-foot{color:var(--theme-muted)}
+body[data-theme] .welcome-tagline{color:var(--theme-accent)}
+body[data-theme] .envelope-back{background:var(--theme-envelope-back)}
+body[data-theme] .envelope-front{background:var(--theme-envelope-front)}
+body[data-theme] .envelope-flap{background:var(--theme-envelope-flap)}
+body[data-theme] .letter{background:var(--theme-paper);color:var(--theme-accent);border-color:var(--theme-line);box-shadow:inset 0 0 0 7px var(--theme-paper),inset 0 0 0 8px var(--theme-line)}
+body[data-theme] .letter:before,body[data-theme] .letter:after{color:var(--theme-gold)}
+body[data-theme] .wax-seal{background:radial-gradient(circle at 35% 30%,var(--theme-accent2),var(--theme-seal) 72%);border-color:var(--theme-gold);color:var(--theme-paper)}
+body[data-theme] .open-hint{background:var(--theme-accent);color:var(--theme-paper);box-shadow:0 10px 24px color-mix(in srgb,var(--theme-accent) 28%,transparent)}
+body[data-theme] .welcome:before{border-color:color-mix(in srgb,var(--theme-gold) 55%,transparent)}
+body[data-theme] .welcome:after{border-color:color-mix(in srgb,var(--theme-accent) 20%,transparent)}
+body[data-theme] .welcome-flower{color:var(--theme-accent2)}
+/* Theme selector stays visible while the invitation palette is previewed */
+.theme-picker{position:absolute;z-index:8;left:50%;bottom:max(17px,env(safe-area-inset-bottom));transform:translateX(-50%);width:min(440px,calc(100% - 32px));padding:11px 14px 10px;border:1px solid color-mix(in srgb,var(--theme-gold) 55%,transparent);border-radius:15px;background:color-mix(in srgb,var(--theme-paper) 88%,transparent);backdrop-filter:blur(14px);box-shadow:0 12px 35px rgba(0,0,0,.12);color:var(--theme-ink)}
+.theme-picker-heading{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:8px}
+.theme-picker-heading span{font:700 8px "DM Sans";letter-spacing:.2em;color:var(--theme-gold)}
+.theme-picker-heading small{font:italic 13px "Cormorant Garamond";color:var(--theme-muted)}
+.theme-options{display:grid;grid-template-columns:repeat(5,1fr);gap:4px}
+.theme-option{border:1px solid transparent;background:transparent;border-radius:9px;padding:5px 2px 4px;display:flex;align-items:center;flex-direction:column;gap:5px;color:var(--theme-muted);font:600 7px "DM Sans";letter-spacing:.07em;cursor:pointer;min-width:0}
+.theme-option.active{border-color:var(--theme-gold);background:color-mix(in srgb,var(--theme-gold) 12%,transparent);color:var(--theme-ink)}
+.theme-swatch{width:27px;height:27px;border-radius:50%;display:block;border:2px solid rgba(255,255,255,.65);box-shadow:0 1px 5px rgba(0,0,0,.2)}
+.theme-swatch.noir{background:linear-gradient(135deg,#171411 50%,#c47a50 50%)}
+.theme-swatch.royal{background:linear-gradient(135deg,#0d1425 50%,#c69a5b 50%)}
+.theme-swatch.emerald{background:linear-gradient(135deg,#081c16 50%,#d1a65c 50%)}
+.theme-swatch.burgundy{background:linear-gradient(135deg,#f5e9dc 50%,#7d2638 50%)}
+.theme-swatch.terra{background:linear-gradient(135deg,#f0dfcc 50%,#984535 50%)}
+body[data-theme] .topbar{border-color:var(--theme-line)}
+body[data-theme] .brand,body[data-theme] .section h2,body[data-theme] .footer-brand{color:var(--theme-accent)}
+body[data-theme] .eyebrow,body[data-theme] .kicker{color:var(--theme-gold)}
+body[data-theme] .hero-editorial em,body[data-theme] .chapter h3{color:var(--theme-accent)}
+body[data-theme] .hero-story-intro,body[data-theme] .section-intro,body[data-theme] .chapter p,body[data-theme) .memory small{color:var(--theme-muted)}
+body[data-theme] .pill{background:var(--theme-accent);color:var(--theme-paper)}
+body[data-theme] .chapter-num{border-color:var(--theme-gold);color:var(--theme-accent);background:var(--theme-bg)}
+body[data-theme] .memory-band{background:color-mix(in srgb,var(--theme-bg) 82%,var(--theme-accent) 18%);border-color:var(--theme-line)}
+body[data-theme] .memory{background:var(--theme-paper)}
+body[data-theme] .event{background:var(--theme-paper);border-color:var(--theme-line)}
+body[data-theme] .closing{background:var(--theme-accent);color:var(--theme-paper)}
+body[data-theme] footer{border-color:var(--theme-line);color:var(--theme-muted)}
+@media(max-width:760px){
+.theme-picker{bottom:max(10px,env(safe-area-inset-bottom));padding:9px 9px 7px;width:calc(100% - 24px)}
+.theme-swatch{width:23px;height:23px}
+.theme-option{font-size:6px;gap:4px}
+.theme-picker-heading small{font-size:12px}
+.welcome-inner{padding-bottom:102px}
+.welcome-brand{font-size:clamp(65px,16vw,80px)}
+.envelope-button{height:clamp(135px,19svh,165px);margin-bottom:10px}
+.welcome-tagline{font-size:clamp(18px,4.9vw,22px);margin-bottom:12px}
+.welcome-foot{margin-top:10px}
+}
 </style>
 </head>
-<body>
+<body data-theme="timeless-burgundy">
+<script>const allowedThemes=["midnight-noir","royal-midnight","emerald-heritage","timeless-burgundy","terracotta-romance"];const requestedTheme=new URLSearchParams(window.location.search).get("theme");if(allowedThemes.includes(requestedTheme)){document.body.dataset.theme=requestedTheme;}</script>
   <header class="topbar wrap">
     <a class="brand" href="story.html#home">Piyamahi<small>MAHESH &amp; PRIYA</small></a>
     <nav aria-label="Main navigation"><a href="story.html#story">Our story</a><a href="story.html#memories">Memories</a><a href="story.html#celebration">Celebration</a></nav>
