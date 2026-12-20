@@ -246,9 +246,15 @@ html,body{width:100%;max-width:100%;overflow-x:hidden}
 #welcome .welcome-tagline{font-size:18px;margin-bottom:10px}
 #welcome .welcome-foot{margin-top:8px}
 }
+
+.invitation-cover{margin:0;min-height:100vh;overflow:hidden}
+.invitation-cover #welcome{position:fixed;inset:0;width:100%;height:100vh;height:100dvh;z-index:10;display:grid;place-items:center;overflow:hidden}
+.cover-opening #welcome{pointer-events:none}
+.cover-opening #welcome .welcome-inner{animation:coverExit .9s ease forwards}
+@keyframes coverExit{to{opacity:0;transform:scale(1.04)}}
 </style>
 </head>
-<body>
+<body class="invitation-cover">
   <div class="welcome" id="welcome" role="dialog" aria-modal="true" aria-label="Open the Piyamahi story">
     <div class="welcome-inner">
       <div class="welcome-overline">A LITTLE STORY CALLED</div>
@@ -269,78 +275,21 @@ html,body{width:100%;max-width:100%;overflow-x:hidden}
     <span class="welcome-flower flower-a">✿</span><span class="welcome-flower flower-b">❀</span>
   </div>
 
-  <header class="topbar wrap">
-    <a class="brand" href="#home">Piyamahi<small>MAHESH &amp; PRIYA</small></a>
-    <nav aria-label="Main navigation"><a href="#story">Our story</a><a href="#memories">Memories</a><a href="#celebration">Celebration</a></nav>
-    <button class="music" id="musicToggle" type="button" aria-pressed="false">♫ <span id="musicLabel">A little music</span></button>
-  </header>
-  <main id="home">
-    <section class="hero wrap">
-      <div class="hero-copy reveal">
-        <div class="eyebrow">A love story in four chapters</div>
-        <p class="names">MAHESH <span>♡</span> PRIYA</p>
-        <h1 class="hero-editorial">Some stories<br><em>find their way</em><br>back to us.</h1>
-        <p class="hero-note hero-story-intro">We first knew each other in school. Life took us in different directions. And somehow, years later, the conversation found its way back — and never really ended.</p>
-        <a class="pill" href="#story">Turn the first page <span>→</span></a>
-      </div>
-      <div class="hero-art reveal">
-        <div class="portrait-frame"><img src="assets/piyamahi-portrait.svg" alt="Mahesh and Priya together" onerror="this.style.display='none';this.parentElement.style.background='linear-gradient(145deg,#c99f89,#f0dfca 55%,#9b5e60)'"></div>
-        <span class="flower one">✿</span><span class="flower two">❀</span>
-        <div class="art-caption">With love, always ♡</div>
-      </div>
-    </section>
-    <section class="section wrap" id="story">
-      <div class="section-head reveal"><div class="kicker">Four moments that changed everything</div><h2>How we became us</h2><p class="section-intro">Not a perfect fairytale. A real story — with its own timing, turns, courage and faith.</p></div>
-      <div class="story-line">
-        <article class="chapter reveal"><div class="chapter-num">I</div><span class="chapter-label">THE SCHOOL DAYS</span><h3>Before we knew</h3><p>11th and 12th standard. Debates, competitions, playful teasing and little moments neither of us knew we'd remember.</p></article>
-        <article class="chapter reveal"><div class="chapter-num">II</div><span class="chapter-label">TWO DIFFERENT WORLDS</span><h3>Paths of our own</h3><p>Engineering for him. Law for her. Life moved forward — until a few messages reopened a familiar conversation.</p></article>
-        <article class="chapter reveal"><div class="chapter-num">III</div><span class="chapter-label">THE GANPATI PRAYER</span><h3>One brave sentence</h3><p>A prayer to Lord Ganesha. A heartfelt “I like you.” And the beginning of something neither wanted to let go.</p></article>
-        <article class="chapter reveal"><div class="chapter-num">IV</div><span class="chapter-label">CHOOSING US</span><h3>Still choosing</h3><p>Long calls, miles, careers, family conversations and shared dreams. We learned that love is also patience, courage and trust.</p></article>
-      </div>
-    </section>
-    <section class="memory-band" id="memories"><div class="section wrap">
-      <div class="section-head reveal"><div class="kicker">A few frames from our favourite chapters</div><h2>Collected moments</h2><p class="section-intro">Not posed. Not perfect. Just us — out on the road, finding new places and making ordinary days ours.</p></div>
-      <div class="memories">
-        <figure class="memory memory-road reveal"><img src="assets/piyamahi-journey.svg" alt="A hand-drawn road trip scene"><figcaption>Take the scenic route</figcaption><small>LONG DRIVES · OPEN ROADS</small></figure>
-        <figure class="memory memory-outdoors reveal"><img src="assets/piyamahi-outdoors.svg" alt="A hand-drawn outdoor travel scene"><figcaption>Somewhere, together</figcaption><small>NEW PLACES · SHARED SMILES</small></figure>
-        <figure class="memory memory-everyday reveal"><img src="assets/piyamahi-everyday.svg" alt="A hand-drawn keepsake scene"><figcaption>The little things</figcaption><small>ORDINARY DAYS · OUR KIND OF MAGIC</small></figure>
-      </div>
-    </div></section>
-    <section class="section wrap celebration-note" id="celebration">
-      <div class="section-head reveal"><div class="kicker">The next chapter</div><h2>To be continued…</h2><p class="section-intro">Some details are still being written. For now, this little corner is simply a celebration of the journey that brought us here.</p></div>
-      <div class="chapter-seal reveal"><span>THE STORY</span><strong>Goes On</strong><span>MAHESH · PRIYA</span></div>
-    </section>
-    <section class="closing wrap reveal"><h2>Our story. Our forever.</h2><p>Because some hearts are destined to meet — not by chance, but by divine design.</p><a class="pill" href="#home">Back to our beginning ↑</a></section>
-  </main>
-  <footer><div class="footer-brand">Piyamahi</div><div>MADE WITH LOVE · MAHESH &amp; PRIYA</div></footer>
-  <script>
 
-    const welcome=document.getElementById('welcome');
-    const envelopeButton=document.getElementById('openInvitation');
-    const openHint=document.getElementById('openHint');
-    let invitationOpened=false;
-    function openPiyamahi(){
-      if(invitationOpened)return;
-      invitationOpened=true;
-      envelopeButton.classList.add('opening');
-      openHint.textContent='WELCOME TO OUR STORY ♡';
-      window.setTimeout(()=>{welcome.classList.add('dismissed');document.body.style.overflow='';},950);
-    }
-    if(welcome && envelopeButton && openHint){
-      envelopeButton.addEventListener('click',openPiyamahi);
-      openHint.addEventListener('click',openPiyamahi);
-      document.body.style.overflow='hidden';
-    }
-\n    const observer = new IntersectionObserver(entries => entries.forEach(entry => { if(entry.isIntersecting){entry.target.classList.add('visible');observer.unobserve(entry.target)}}),{threshold:.12});
-    document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
-    // Music is intentionally opt-in. Add a licensed audio file at assets/music.mp3 to enable it.
-    const musicButton=document.getElementById('musicToggle'), musicLabel=document.getElementById('musicLabel');
-    let audio;
-    musicButton.addEventListener('click',()=>{
-      if(!audio){audio=new Audio('assets/music.mp3');audio.loop=true;audio.addEventListener('error',()=>{musicLabel.textContent='Add music.mp3 to enable';musicButton.setAttribute('aria-pressed','false')},{once:true});}
-      if(audio.paused){audio.play().then(()=>{musicLabel.textContent='Pause music';musicButton.setAttribute('aria-pressed','true')}).catch(()=>{musicLabel.textContent='Add music.mp3 to enable'})}
-      else{audio.pause();musicLabel.textContent='Play music';musicButton.setAttribute('aria-pressed','false')}
-    });
-  </script>
+<script>
+const envelope=document.getElementById('openInvitation');
+const openHint=document.getElementById('openHint');
+let opening=false;
+function openPiyamahi(){
+ if(opening)return;
+ opening=true;
+ envelope.classList.add('opening');
+ openHint.textContent='WELCOME TO OUR STORY ♡';
+ document.body.classList.add('cover-opening');
+ window.setTimeout(()=>{window.location.href='story.html';},1050);
+}
+envelope.addEventListener('click',openPiyamahi);
+openHint.addEventListener('click',openPiyamahi);
+</script>
 </body>
 </html>
