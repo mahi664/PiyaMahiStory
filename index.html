@@ -477,6 +477,15 @@ body[data-theme="mint-pearl"] #welcome{background:radial-gradient(ellipse at 50%
 body[data-theme="coral-sunset"] #welcome{background:radial-gradient(ellipse at 50% 30%,#fffaf6 0%,#fff0e9 68%,#f1dcd4 100%)!important}
 @media(max-width:760px){.envelope-button{width:min(390px,94vw)!important;height:clamp(215px,29svh,260px)!important;margin-bottom:8px!important}.envelope-art{transform:scale(1.02)}.envelope-button.opening .envelope-art .letter-sheet{transform:translateY(-112px) rotate(-1deg)}}
 
+/* Drag-to-unseal interaction */
+#waxSeal{cursor:grab;touch-action:none;pointer-events:all;transition:filter .2s ease}
+#waxSeal:hover{filter:brightness(1.08) drop-shadow(0 4px 5px rgba(60,35,25,.25))}
+#waxSeal.is-dragging{cursor:grabbing;filter:brightness(1.14) drop-shadow(0 8px 8px rgba(60,35,25,.3));transition:none}
+#waxSeal.seal-broken{opacity:0;transition:opacity .18s ease}
+.seal-hit-area{cursor:grab}
+.envelope-button{cursor:default!important}
+.open-hint{pointer-events:none}
+@media(prefers-reduced-motion:reduce){.envelope-art *{transition-duration:.01ms!important}}
 </style>
 </head>
 <body class="invitation-cover" data-theme="pearl-ivory">
@@ -522,13 +531,14 @@ body[data-theme="coral-sunset"] #welcome{background:radial-gradient(ellipse at 5
             <path d="M50 88H470L260 226Z" fill="none" stroke="rgba(255,255,255,.3)" stroke-width="1"/>
             <path d="M260 226L36 78M260 226L484 78" stroke="rgba(255,255,255,.2)" stroke-width="1"/>
             <path d="M44 285H476" stroke="url(#goldFoil)" stroke-width="1.3" opacity=".8"/>
-            <g class="wax-stamp" filter="url(#sealShadow)">
+            <g class="wax-stamp" id="waxSeal" filter="url(#sealShadow)" role="button" aria-label="Drag the Piyamahi wax seal to open the envelope" tabindex="0">
               <path d="M260 181c8-12 24-16 39-9 13 6 21 20 19 35-2 14-14 26-29 29-15 3-31-4-38-17-8-13-5-29 9-38Z" fill="url(#wax)" stroke="url(#goldFoil)" stroke-width="3"/>
               <circle cx="260" cy="210" r="26" fill="none" stroke="#fff0d1" stroke-opacity=".62" stroke-width="1.2"/>
               <text x="260" y="205" text-anchor="middle" fill="#fff4df" font-family="Georgia,serif" font-style="italic" font-size="16">P</text>
               <text x="260" y="218" text-anchor="middle" fill="#fff4df" font-family="Georgia,serif" font-size="10">♡</text>
               <text x="260" y="232" text-anchor="middle" fill="#fff4df" font-family="Georgia,serif" font-style="italic" font-size="16">M</text>
             </g>
+            <circle class="seal-hit-area" cx="260" cy="210" r="55" fill="transparent" pointer-events="all"/>
           </g>
         </svg>
       </button>
@@ -557,8 +567,9 @@ body[data-theme="coral-sunset"] #welcome{background:radial-gradient(ellipse at 5
 
 <script>
 const envelope=document.getElementById('openInvitation');
+const seal=document.getElementById('waxSeal');
 const openHint=document.getElementById('openHint');
-let opening=false;
+let opening=false, dragging=false, startX=0, startY=0, dragX=0, dragY=0, pointerId=null;
 let selectedTheme='pearl-ivory';
 function applyPiyamahiTheme(theme){
  selectedTheme=theme;
@@ -573,12 +584,40 @@ function openPiyamahi(){
  if(opening)return;
  opening=true;
  envelope.classList.add('opening');
- openHint.textContent='WELCOME TO OUR STORY ♡';
+ openHint.textContent='YOUR INVITATION AWAITS ♡';
  document.body.classList.add('cover-opening');
- window.setTimeout(()=>{window.location.href='story.html?theme='+encodeURIComponent(selectedTheme);},1050);
+ window.setTimeout(()=>{window.location.href='story.html?theme='+encodeURIComponent(selectedTheme);},1550);
 }
-envelope.addEventListener('click',openPiyamahi);
-openHint.addEventListener('click',openPiyamahi);
+function sealPoint(event){
+ const pt=envelope.querySelector('svg').createSVGPoint();pt.x=event.clientX;pt.y=event.clientY;
+ return pt.matrixTransform(envelope.querySelector('svg').getScreenCTM().inverse());
+}
+function startSealDrag(event){
+ if(opening||dragging)return;
+ event.preventDefault();event.stopPropagation();
+ dragging=true;pointerId=event.pointerId;startX=event.clientX;startY=event.clientY;dragX=0;dragY=0;
+ seal.setPointerCapture(pointerId);seal.classList.add('is-dragging');
+ openHint.textContent='PULL THE SEAL TO OPEN';
+}
+function moveSeal(event){
+ if(!dragging||event.pointerId!==pointerId)return;
+ dragX=event.clientX-startX;dragY=event.clientY-startY;
+ const distance=Math.hypot(dragX,dragY);
+ seal.style.transform='translate('+dragX+'px,'+dragY+'px) rotate('+(dragX*.22)+'deg)';
+ seal.style.opacity=String(Math.max(.35,1-distance/170));
+ if(distance>68){dragging=false;seal.classList.remove('is-dragging');seal.classList.add('seal-broken');openPiyamahi();}
+}
+function endSealDrag(event){
+ if(!dragging||event.pointerId!==pointerId)return;
+ dragging=false;seal.classList.remove('is-dragging');seal.style.transform='';seal.style.opacity='';
+ openHint.textContent='DRAG THE WAX SEAL TO OPEN';
+}
+seal.addEventListener('pointerdown',startSealDrag);
+seal.addEventListener('pointermove',moveSeal);
+seal.addEventListener('pointerup',endSealDrag);
+seal.addEventListener('pointercancel',endSealDrag);
+seal.addEventListener('keydown',event=>{if(event.key==='Enter'||event.key===' '){event.preventDefault();openPiyamahi();}});
+openHint.textContent='DRAG THE WAX SEAL TO OPEN';
 </script>
 </body>
 </html>
