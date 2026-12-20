@@ -26,7 +26,32 @@
     .events{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.event{background:rgba(255,250,242,.7);border:1px solid var(--line);border-radius:5px;padding:30px 22px;text-align:center;position:relative;overflow:hidden}.event:before{content:"";position:absolute;inset:7px;border:1px solid #e8d8c2;pointer-events:none}.event-icon{font-size:32px}.event h3{font:italic 31px "Cormorant Garamond";margin:13px 0 5px}.event p{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:0}
     .closing{background:var(--wine);color:#fff6ec;text-align:center;padding:72px 20px;margin:30px 0 70px;position:relative;overflow:hidden}.closing:before,.closing:after{content:"✳";position:absolute;color:#d6ad77;font-size:100px;opacity:.22;top:18px}.closing:before{left:7%}.closing:after{right:7%}.closing h2{font:clamp(42px,6vw,66px) "Great Vibes";font-weight:400;margin:0 0 12px}.closing p{font:italic 19px "Cormorant Garamond";color:#ead5c5}.closing .pill{background:#f8ecdf;color:var(--wine);box-shadow:none;margin-top:12px}
     footer{border-top:1px solid var(--line);padding:26px 0 36px;text-align:center;color:var(--muted);font-size:10px;letter-spacing:.12em}.footer-brand{font:32px "Great Vibes";color:var(--wine);letter-spacing:0}
-    .reveal{opacity:0;transform:translateY(20px);transition:opacity .7s ease,transform .7s ease}.reveal.visible{opacity:1;transform:none}
+
+    .welcome{position:fixed;inset:0;z-index:20;background:radial-gradient(ellipse at 50% 38%,#fffaf2 0%,#f4e8d9 58%,#e8d7c5 100%);display:grid;place-items:center;padding:26px;overflow:hidden;transition:opacity .85s ease,visibility .85s ease}
+    .welcome.dismissed{opacity:0;visibility:hidden;pointer-events:none}
+    .welcome-inner{position:relative;z-index:2;text-align:center;width:min(100%,520px);display:flex;align-items:center;flex-direction:column}
+    .welcome-overline{font-size:10px;letter-spacing:.36em;color:var(--gold);font-weight:700}
+    .welcome-brand{font:clamp(76px,13vw,112px)/1.05 "Great Vibes",cursive;color:var(--wine);margin:8px 0 0}
+    .welcome-names{font-size:10px;letter-spacing:.3em;color:var(--muted);margin:4px 0 26px}.welcome-names span{color:var(--gold);font-size:18px;margin:0 7px}
+    .envelope-button{position:relative;width:min(340px,78vw);height:220px;border:0;background:transparent;cursor:pointer;perspective:900px;margin:0 auto 22px;filter:drop-shadow(0 22px 20px rgba(73,43,32,.16))}
+    .envelope-shadow{position:absolute;inset:20px 0 0;background:#b58a70;border-radius:5px;transform:rotate(-3deg);opacity:.3}
+    .letter{position:absolute;z-index:1;left:9%;top:6%;width:82%;height:88%;background:#fffaf2;border:1px solid #dfcdb5;display:flex;align-items:center;justify-content:center;flex-direction:column;transition:transform 1s cubic-bezier(.2,.8,.2,1);color:var(--wine)}
+    .letter-mark{font:italic 34px "Cormorant Garamond";letter-spacing:.06em}.letter-mark span{font-size:20px;color:var(--gold);margin:0 5px}.letter-copy{font:italic 17px/1.2 "Cormorant Garamond";margin-top:8px}
+    .envelope-back{position:absolute;z-index:2;inset:12% 0 0;background:#a95c60;border-radius:4px}
+    .envelope-front{position:absolute;z-index:3;inset:12% 0 0;background:#c27c76;clip-path:polygon(0 0,50% 58%,100% 0,100% 100%,0 100%)}
+    .envelope-flap{position:absolute;z-index:4;top:12%;left:0;width:100%;height:60%;background:#d49a8b;clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform .65s ease;backface-visibility:hidden}
+    .wax-seal{position:absolute;z-index:5;left:50%;top:52%;transform:translate(-50%,-50%);width:52px;height:52px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#b94b55,#7d2638 70%);border:2px solid #d8a4a0;box-shadow:0 3px 7px #54202d66;color:#f8e6d7;display:grid;place-items:center;font:italic 15px "Cormorant Garamond";transition:opacity .25s,transform .4s}
+    .wax-seal span{font-size:9px;margin:0 1px}
+    .envelope-button.opening .envelope-flap{transform:rotateX(180deg);z-index:0}
+    .envelope-button.opening .wax-seal{opacity:0;transform:translate(-50%,-50%) scale(.4)}
+    .envelope-button.opening .letter{transform:translateY(-95px)}
+    .welcome-tagline{font:italic clamp(22px,4vw,29px)/1.28 "Cormorant Garamond";color:var(--wine);max-width:460px;margin:4px 0 22px}
+    .open-hint{border:0;border-radius:40px;background:var(--wine);color:#fff8f1;padding:14px 24px;font:600 10px "DM Sans";letter-spacing:.18em;cursor:pointer;box-shadow:0 10px 24px #7d263833}
+    .open-hint span{margin-left:12px;font-size:15px}.welcome-foot{font-size:10px;letter-spacing:.1em;color:#9b8274;margin:22px 0 0}
+    .welcome-flower{position:absolute;color:var(--wine2);opacity:.22;font-size:clamp(70px,12vw,150px)}.flower-a{left:5%;top:12%}.flower-b{right:6%;bottom:10%}
+    @media(max-width:760px){.welcome-brand{font-size:88px}.envelope-button{height:195px;width:min(310px,82vw)}.welcome-tagline br{display:none}}
+    @media(prefers-reduced-motion:reduce){.welcome,.letter,.envelope-flap,.wax-seal{transition:none!important}}
+\n    .reveal{opacity:0;transform:translateY(20px);transition:opacity .7s ease,transform .7s ease}.reveal.visible{opacity:1;transform:none}
     @media(max-width:760px){.wrap{width:min(100% - 30px,560px)}.topbar{height:68px}.brand{font-size:31px}nav{display:none}.hero{grid-template-columns:1fr;padding:48px 0 30px;gap:8px;min-height:unset}.hero-copy{text-align:center}.hero-quote,.hero-note{margin-left:auto;margin-right:auto}.hero h1{font-size:94px}.hero-art{height:390px}.portrait-frame{inset:10px 22px 20px}.art-caption{right:0}.section{padding:62px 0}.story-line{grid-template-columns:1fr 1fr;row-gap:30px}.story-line:before{display:none}.memories{grid-template-columns:1fr;gap:22px}.memory,.memory:nth-child(2),.memory:nth-child(3){transform:none;margin:0}.memory img{height:290px}.events{grid-template-columns:1fr}.closing{margin:10px 0 45px;padding:60px 15px}.music{font-size:10px;padding:9px 10px}}
     @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.reveal{opacity:1;transform:none;transition:none}*{animation:none!important;transition:none!important}}
   </style>
@@ -82,7 +107,22 @@
   </main>
   <footer><div class="footer-brand">Piyamahi</div><div>MADE WITH LOVE · MAHESH &amp; PRIYA</div></footer>
   <script>
-    const observer = new IntersectionObserver(entries => entries.forEach(entry => { if(entry.isIntersecting){entry.target.classList.add('visible');observer.unobserve(entry.target)}}),{threshold:.12});
+
+    const welcome=document.getElementById('welcome');
+    const envelopeButton=document.getElementById('openInvitation');
+    const openHint=document.getElementById('openHint');
+    let invitationOpened=false;
+    function openPiyamahi(){
+      if(invitationOpened)return;
+      invitationOpened=true;
+      envelopeButton.classList.add('opening');
+      openHint.textContent='WELCOME TO OUR STORY ♡';
+      window.setTimeout(()=>{welcome.classList.add('dismissed');document.body.style.overflow='';},950);
+    }
+    envelopeButton.addEventListener('click',openPiyamahi);
+    openHint.addEventListener('click',openPiyamahi);
+    document.body.style.overflow='hidden';
+\n    const observer = new IntersectionObserver(entries => entries.forEach(entry => { if(entry.isIntersecting){entry.target.classList.add('visible');observer.unobserve(entry.target)}}),{threshold:.12});
     document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
     // Music is intentionally opt-in. Add a licensed audio file at assets/music.mp3 to enable it.
     const musicButton=document.getElementById('musicToggle'), musicLabel=document.getElementById('musicLabel');
