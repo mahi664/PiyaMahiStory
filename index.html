@@ -73,6 +73,26 @@
   </style>
 </head>
 <body>
+  <div class="welcome" id="welcome" role="dialog" aria-modal="true" aria-label="Open the Piyamahi story">
+    <div class="welcome-inner">
+      <div class="welcome-overline">A LITTLE STORY CALLED</div>
+      <div class="welcome-brand">Piyamahi</div>
+      <div class="welcome-names">MAHESH <span>♡</span> PRIYA</div>
+      <button class="envelope-button" id="openInvitation" type="button" aria-label="Open the Piyamahi invitation">
+        <span class="envelope-shadow"></span>
+        <span class="letter"><span class="letter-mark">P<span>♡</span>M</span><span class="letter-copy">Our story<br>begins here</span></span>
+        <span class="envelope-back"></span>
+        <span class="envelope-front"></span>
+        <span class="envelope-flap"></span>
+        <span class="wax-seal">P<span>♡</span>M</span>
+      </button>
+      <p class="welcome-tagline">Because some hearts are destined to meet —<br>not by chance, but by divine design.</p>
+      <button class="open-hint" id="openHint" type="button">OPEN OUR STORY <span>↗</span></button>
+      <p class="welcome-foot">A keepsake of two journeys becoming one</p>
+    </div>
+    <span class="welcome-flower flower-a">✿</span><span class="welcome-flower flower-b">❀</span>
+  </div>
+
   <header class="topbar wrap">
     <a class="brand" href="#home">Piyamahi<small>MAHESH &amp; PRIYA</small></a>
     <nav aria-label="Main navigation"><a href="#story">Our story</a><a href="#memories">Memories</a><a href="#celebration">Celebration</a></nav>
@@ -135,9 +155,11 @@
       openHint.textContent='WELCOME TO OUR STORY ♡';
       window.setTimeout(()=>{welcome.classList.add('dismissed');document.body.style.overflow='';},950);
     }
-    envelopeButton.addEventListener('click',openPiyamahi);
-    openHint.addEventListener('click',openPiyamahi);
-    document.body.style.overflow='hidden';
+    if(welcome && envelopeButton && openHint){
+      envelopeButton.addEventListener('click',openPiyamahi);
+      openHint.addEventListener('click',openPiyamahi);
+      document.body.style.overflow='hidden';
+    }
 \n    const observer = new IntersectionObserver(entries => entries.forEach(entry => { if(entry.isIntersecting){entry.target.classList.add('visible');observer.unobserve(entry.target)}}),{threshold:.12});
     document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
     // Music is intentionally opt-in. Add a licensed audio file at assets/music.mp3 to enable it.
