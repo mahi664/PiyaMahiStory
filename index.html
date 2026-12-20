@@ -67,7 +67,45 @@
     .welcome-flower{position:absolute;color:var(--wine2);opacity:.22;font-size:clamp(70px,12vw,150px)}.flower-a{left:5%;top:12%}.flower-b{right:6%;bottom:10%}
     @media(max-width:760px){.welcome-brand{font-size:88px}.envelope-button{height:195px;width:min(310px,82vw)}.welcome-tagline br{display:none}}
     @media(prefers-reduced-motion:reduce){.welcome,.letter,.envelope-flap,.wax-seal{transition:none!important}}
-\n    .reveal{opacity:0;transform:translateY(20px);transition:opacity .7s ease,transform .7s ease}.reveal.visible{opacity:1;transform:none}
+\n/* Editorial redesign */
+.hero{min-height:690px;gap:5vw;padding-top:70px;padding-bottom:70px}
+.hero-copy{max-width:590px}
+.hero-editorial{font:clamp(58px,8vw,104px)/.88 "Cormorant Garamond",serif;letter-spacing:-.055em;color:var(--ink);margin:28px 0 24px;font-weight:500}
+.hero-editorial em{font-style:italic;color:var(--wine);font-weight:400}
+.hero .names{font-size:10px;letter-spacing:.3em;color:var(--muted)}
+.hero-quote{font-size:clamp(25px,3vw,34px);line-height:1.16;max-width:520px;margin:0}
+.hero-note{max-width:440px;font-size:14px}
+.hero-art{height:560px}
+.portrait-frame{inset:12px 8px 20px 22px;border-radius:48% 48% 2px 2px;border:7px solid #fffaf2}
+.story-line{grid-template-columns:repeat(2,minmax(0,1fr));gap:46px 34px;max-width:920px;margin:auto}
+.story-line:before{display:none}
+.chapter{text-align:left;padding:24px 26px 26px 78px;border-top:1px solid var(--line);min-height:180px}
+.chapter-num{position:absolute;left:0;top:20px;width:54px;height:54px;margin:0;background:var(--paper2);font-size:18px}
+.chapter-label{font-size:9px;letter-spacing:.22em;color:var(--gold);font-weight:700}
+.chapter h3{font:500 32px "Cormorant Garamond";margin:10px 0 8px;color:var(--wine)}
+.chapter p{font-size:13px;max-width:330px}
+.memory-band{background:#efe3d5;border:0}
+.memories{grid-template-columns:1.1fr .9fr 1fr;align-items:start;gap:20px}
+.memory,.memory:nth-child(2),.memory:nth-child(3){transform:none;margin:0;padding:10px 10px 22px;background:#fffaf2;box-shadow:0 18px 42px rgba(73,43,32,.08)}
+.memory:nth-child(2){margin-top:54px}.memory:nth-child(3){margin-top:15px}
+.memory:after{display:none}
+.memory img{height:clamp(190px,25vw,310px);object-fit:cover}
+.memory figcaption{font-size:25px;padding-top:16px}
+.memory small{font-size:9px;letter-spacing:.17em}
+.chapter-seal{width:230px;height:230px;border:1px solid var(--gold);outline:1px solid rgba(189,146,83,.3);outline-offset:8px;border-radius:50%;margin:58px auto 20px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;color:var(--wine);background:radial-gradient(circle,#fffaf2,#f0e2d2)}
+.chapter-seal span{font-size:9px;letter-spacing:.25em;color:var(--gold)}.chapter-seal strong{font:italic 45px "Cormorant Garamond"}
+@media(max-width:760px){
+.hero{min-height:unset;padding:64px 0 52px;gap:25px}
+.hero-copy{text-align:left}.hero-editorial{font-size:clamp(57px,15vw,82px);margin:22px 0}
+.hero-quote{font-size:27px}.hero-note{font-size:13px;margin:18px 0 24px}
+.hero-art{height:430px;width:100%}.portrait-frame{inset:0 22px 18px 12px}
+.story-line{grid-template-columns:1fr;gap:16px}
+.chapter{min-height:unset;padding:20px 10px 24px 72px}
+.chapter-num{top:18px}
+.memories{grid-template-columns:1fr;gap:24px}
+.memory:nth-child(2),.memory:nth-child(3){margin:0}
+.memory img{height:280px}
+}\n    .reveal{opacity:0;transform:translateY(20px);transition:opacity .7s ease,transform .7s ease}.reveal.visible{opacity:1;transform:none}
     @media(max-width:760px){.wrap{width:min(100% - 30px,560px)}.topbar{height:68px}.brand{font-size:31px}nav{display:none}.hero{grid-template-columns:1fr;padding:48px 0 30px;gap:8px;min-height:unset}.hero-copy{text-align:center}.hero-quote,.hero-note{margin-left:auto;margin-right:auto}.hero h1{font-size:94px}.hero-art{height:390px}.portrait-frame{inset:10px 22px 20px}.art-caption{right:0}.section{padding:62px 0}.story-line{grid-template-columns:1fr 1fr;row-gap:30px}.story-line:before{display:none}.memories{grid-template-columns:1fr;gap:22px}.memory,.memory:nth-child(2),.memory:nth-child(3){transform:none;margin:0}.memory img{height:290px}.events{grid-template-columns:1fr}.closing{margin:10px 0 45px;padding:60px 15px}.music{font-size:10px;padding:9px 10px}}
     @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.reveal{opacity:1;transform:none;transition:none}*{animation:none!important;transition:none!important}}
   </style>
@@ -101,12 +139,12 @@
   <main id="home">
     <section class="hero wrap">
       <div class="hero-copy reveal">
-        <div class="eyebrow">A story written in little moments</div>
-        <h1>Piyamahi</h1>
-        <p class="names">Mahesh <span>♡</span> Priya</p>
+        <div class="eyebrow">A love story in four chapters</div>
+        <p class="names">MAHESH <span>♡</span> PRIYA</p>
+        <h1 class="hero-editorial">Some stories<br><em>find their way</em><br>back to us.</h1>
         <p class="hero-quote">Because some hearts are destined to meet — not by chance, but by divine design.</p>
-        <p class="hero-note">Some connections take their own time to find their way. Ours grew through friendship, faith, miles, conversations and the quiet courage to say what the heart already knew.</p>
-        <a class="pill" href="#story">Discover our story <span>→</span></a>
+        <p class="hero-note">From familiar school corridors to different paths, from a prayer to a brave confession — this is the story of two people who kept finding their way back to each other.</p>
+        <a class="pill" href="#story">Turn the first page <span>→</span></a>
       </div>
       <div class="hero-art reveal">
         <div class="portrait-frame"><img src="assets/piyamahi-portrait.svg" alt="Mahesh and Priya together" onerror="this.style.display='none';this.parentElement.style.background='linear-gradient(145deg,#c99f89,#f0dfca 55%,#9b5e60)'"></div>
@@ -115,29 +153,25 @@
       </div>
     </section>
     <section class="section wrap" id="story">
-      <div class="section-head reveal"><div class="kicker">Chapter by chapter</div><h2>Our Story</h2><p class="section-intro">A friendship, a reconnection, a prayer, and a promise to keep walking together.</p></div>
+      <div class="section-head reveal"><div class="kicker">Four moments that changed everything</div><h2>How we became us</h2><p class="section-intro">Not a perfect fairytale. A real story — with its own timing, turns, courage and faith.</p></div>
       <div class="story-line">
-        <article class="chapter reveal"><div class="chapter-num">01</div><h3>The Beginning</h3><p>11th and 12th standard. Classroom debates, competitions, playful teasing and first glances that quietly stayed in memory.</p></article>
-        <article class="chapter reveal"><div class="chapter-num">02</div><h3>Different Paths</h3><p>Engineering and Law took life in different directions. Then a few messages turned into long conversations and a friendship found its way back.</p></article>
-        <article class="chapter reveal"><div class="chapter-num">03</div><h3>The Prayer</h3><p>A heartfelt prayer to Lord Ganesha. A brave “I like you.” And a moment that made the story feel beautifully meant to be.</p></article>
-        <article class="chapter reveal"><div class="chapter-num">04</div><h3>Together, Always</h3><p>Distance, careers, challenges and shared dreams. Through it all, patience and trust kept bringing two hearts closer.</p></article>
+        <article class="chapter reveal"><div class="chapter-num">I</div><span class="chapter-label">THE SCHOOL DAYS</span><h3>Before we knew</h3><p>11th and 12th standard. Debates, competitions, playful teasing and little moments neither of us knew we'd remember.</p></article>
+        <article class="chapter reveal"><div class="chapter-num">II</div><span class="chapter-label">TWO DIFFERENT WORLDS</span><h3>Paths of our own</h3><p>Engineering for him. Law for her. Life moved forward — until a few messages reopened a familiar conversation.</p></article>
+        <article class="chapter reveal"><div class="chapter-num">III</div><span class="chapter-label">THE GANPATI PRAYER</span><h3>One brave sentence</h3><p>A prayer to Lord Ganesha. A heartfelt “I like you.” And the beginning of something neither wanted to let go.</p></article>
+        <article class="chapter reveal"><div class="chapter-num">IV</div><span class="chapter-label">CHOOSING US</span><h3>Still choosing</h3><p>Long calls, miles, careers, family conversations and shared dreams. We learned that love is also patience, courage and trust.</p></article>
       </div>
     </section>
     <section class="memory-band" id="memories"><div class="section wrap">
-      <div class="section-head reveal"><div class="kicker">Little moments, forever memories</div><h2>Our Memories</h2><p class="section-intro">The long drives, the quiet conversations, the places that became special because we were there together.</p></div>
+      <div class="section-head reveal"><div class="kicker">A few frames from our favourite chapters</div><h2>Collected moments</h2><p class="section-intro">Not posed. Not perfect. Just us — out on the road, finding new places and making ordinary days ours.</p></div>
       <div class="memories">
-        <figure class="memory reveal"><img src="assets/piyamahi-journey.svg" alt="A road trip together" onerror="this.style.background='#d6c0a8'"><figcaption>Long Drives ♡</figcaption><small>Roads &amp; conversations</small></figure>
-        <figure class="memory reveal"><img src="assets/piyamahi-together.svg" alt="Mahesh and Priya outdoors" onerror="this.style.background='#c4b69b'"><figcaption>Exploring Together ♡</figcaption><small>New places, shared smiles</small></figure>
-        <figure class="memory reveal"><img src="assets/piyamahi-everyday.svg" alt="A candid everyday moment" onerror="this.style.background='#b88b79'"><figcaption>Everyday Us ♡</figcaption><small>The moments in between</small></figure>
+        <figure class="memory memory-road reveal"><img src="assets/piyamahi-journey.svg" alt="A hand-drawn road trip scene"><figcaption>Take the scenic route</figcaption><small>LONG DRIVES · OPEN ROADS</small></figure>
+        <figure class="memory memory-outdoors reveal"><img src="assets/piyamahi-outdoors.svg" alt="A hand-drawn outdoor travel scene"><figcaption>Somewhere, together</figcaption><small>NEW PLACES · SHARED SMILES</small></figure>
+        <figure class="memory memory-everyday reveal"><img src="assets/piyamahi-everyday.svg" alt="A hand-drawn keepsake scene"><figcaption>The little things</figcaption><small>ORDINARY DAYS · OUR KIND OF MAGIC</small></figure>
       </div>
     </div></section>
-    <section class="section wrap" id="celebration">
-      <div class="section-head reveal"><div class="kicker">A new chapter awaits</div><h2>The Celebration</h2><p class="section-intro">When the time is right, we look forward to celebrating life's most beautiful moments with the people we love.</p></div>
-      <div class="events">
-        <article class="event reveal"><div class="event-icon">🌼</div><h3>Haldi</h3><p>Details to follow</p></article>
-        <article class="event reveal"><div class="event-icon">✧</div><h3>Wedding</h3><p>Details to follow</p></article>
-        <article class="event reveal"><div class="event-icon">🥂</div><h3>Reception</h3><p>Details to follow</p></article>
-      </div>
+    <section class="section wrap celebration-note" id="celebration">
+      <div class="section-head reveal"><div class="kicker">The next chapter</div><h2>To be continued…</h2><p class="section-intro">Some details are still being written. For now, this little corner is simply a celebration of the journey that brought us here.</p></div>
+      <div class="chapter-seal reveal"><span>THE STORY</span><strong>Goes On</strong><span>MAHESH · PRIYA</span></div>
     </section>
     <section class="closing wrap reveal"><h2>Our story. Our forever.</h2><p>Because some hearts are destined to meet — not by chance, but by divine design.</p><a class="pill" href="#home">Back to our beginning ↑</a></section>
   </main>
