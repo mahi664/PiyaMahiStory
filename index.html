@@ -486,6 +486,75 @@ body[data-theme="coral-sunset"] #welcome{background:radial-gradient(ellipse at 5
 .envelope-button{cursor:default!important}
 .open-hint{pointer-events:none}
 @media(prefers-reduced-motion:reduce){.envelope-art *{transition-duration:.01ms!important}}
+
+/* Piyamahi cover — focused stationery direction */
+:root{--cover-ink:#512a2d;--cover-wine:#7b293b;--cover-gold:#b68b52}
+body.invitation-cover{background:#f2e8da}
+#welcome.welcome{
+  background:
+    radial-gradient(ellipse at 50% 43%,rgba(255,252,246,.98) 0%,rgba(248,239,226,.98) 54%,rgba(232,216,195,.98) 100%);
+  padding:clamp(18px,4vh,42px) 22px;
+}
+#welcome:before{inset:16px;border:1px solid rgba(182,139,82,.55)}
+#welcome:after{inset:24px;border:1px solid rgba(123,41,59,.16)}
+#welcome .welcome-inner{
+  width:min(100%,560px);max-width:560px;max-height:calc(100svh - 70px);
+  justify-content:center;gap:0;padding:10px 0 18px;
+}
+#welcome .welcome-overline{font-size:10px;letter-spacing:.42em;color:#a67c43}
+#welcome .welcome-brand{
+  font-size:clamp(76px,12vw,116px);line-height:.94;margin:8px 0 2px;
+  text-shadow:0 1px 0 #fff8ee,0 8px 22px rgba(91,45,47,.08)
+}
+#welcome .welcome-names{font-size:10px;letter-spacing:.34em;margin:4px 0 28px;color:#82695d}
+#welcome .envelope-button{
+  width:min(480px,88vw)!important;height:clamp(230px,34vh,330px)!important;
+  margin:0 auto 22px!important;filter:drop-shadow(0 28px 25px rgba(66,43,34,.20))!important;
+  overflow:visible;touch-action:pan-y
+}
+#welcome .envelope-art{width:100%;height:100%;overflow:visible}
+#welcome .envelope-art .letter-sheet{filter:drop-shadow(0 8px 8px rgba(58,38,30,.12))}
+#welcome .envelope-art .envelope-shell{filter:drop-shadow(0 13px 9px rgba(54,33,28,.14))}
+#welcome .envelope-art .envelope-top-flap{filter:drop-shadow(0 4px 5px rgba(64,35,30,.15))}
+#welcome .envelope-art .wax-stamp{cursor:grab;touch-action:none}
+#welcome .welcome-tagline{
+  max-width:490px;margin:0 auto 18px;color:#762c3c;
+  font:italic clamp(22px,3.8vw,30px)/1.24 "Cormorant Garamond",serif;
+  letter-spacing:-.012em
+}
+#welcome .open-hint{
+  pointer-events:none;background:transparent;color:#7b293b;border:1px solid rgba(123,41,59,.38);
+  box-shadow:none;border-radius:2px;padding:13px 25px;font-size:9px;letter-spacing:.24em
+}
+#welcome .welcome-foot{margin:15px 0 0;font-size:9px;letter-spacing:.18em;color:#90796b}
+#welcome .theme-picker{display:none!important}
+#welcome .welcome-flower{opacity:.13;color:#9b5860}
+#welcome .flower-a{left:5%;top:12%}
+#welcome .flower-b{right:5%;bottom:9%}
+#welcome .envelope-button.opening .envelope-art .letter-sheet{transform:translateY(-155px) rotate(-1deg)}
+#welcome .envelope-button.opening .envelope-art .envelope-top-flap{transform:rotateX(178deg);opacity:.98}
+@media(max-width:760px){
+ #welcome.welcome{padding:22px 18px 26px}
+ #welcome .welcome-inner{max-width:430px;max-height:calc(100svh - 48px);padding:0}
+ #welcome .welcome-overline{font-size:9px;letter-spacing:.34em}
+ #welcome .welcome-brand{font-size:clamp(72px,19vw,94px);margin:8px 0 2px}
+ #welcome .welcome-names{font-size:9px;margin:5px 0 22px}
+ #welcome .envelope-button{width:min(430px,96vw)!important;height:clamp(220px,32svh,285px)!important;margin:0 auto 22px!important}
+ #welcome .welcome-tagline{font-size:clamp(23px,6.1vw,28px);max-width:370px;margin-bottom:20px}
+ #welcome .open-hint{padding:14px 23px;font-size:9px}
+ #welcome .welcome-foot{font-size:8px;margin-top:16px}
+ #welcome .flower-a{left:-1%;top:9%}
+ #welcome .flower-b{right:-1%;bottom:7%}
+ #welcome .envelope-button.opening .envelope-art .letter-sheet{transform:translateY(-120px) rotate(-1deg)}
+}
+@media(max-height:760px) and (max-width:760px){
+ #welcome .welcome-brand{font-size:68px}
+ #welcome .welcome-names{margin-bottom:12px}
+ #welcome .envelope-button{height:205px!important;margin-bottom:12px!important}
+ #welcome .welcome-tagline{font-size:21px;margin-bottom:12px}
+ #welcome .welcome-foot{margin-top:10px}
+}
+
 </style>
 </head>
 <body class="invitation-cover" data-theme="pearl-ivory">
