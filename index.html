@@ -4,52 +4,66 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#f4e6d2">
+<meta name="description" content="Piyamahi — Mahesh and Priya's wedding invitation.">
 <title>Piyamahi — The Wedding Invitation</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&family=Great+Vibes&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light;--wine:#762437;--gold:#b68a4c}
+:root{color-scheme:light;--wine:#762437;--gold:#b68a4c;--paper:#f4e6d2;--ink:#4b2a22}
 *{box-sizing:border-box}
-html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#f3e5d1}
-body{font-family:Georgia,"Times New Roman",serif}
-.scene{position:relative;width:100%;height:100svh;min-height:520px;overflow:hidden;background:#f3e5d1}
-.art{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center center;user-select:none;-webkit-user-drag:none;transition:opacity .8s ease,transform 1.2s cubic-bezier(.2,.75,.2,1)}
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:var(--paper)}
+body{font-family:"Cormorant Garamond",Georgia,serif}
+.scene{position:relative;width:100%;height:100svh;min-height:520px;overflow:hidden;background:var(--paper);isolation:isolate}
+.art{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center center;user-select:none;-webkit-user-drag:none;transition:opacity 1s ease,transform 1.25s cubic-bezier(.2,.75,.2,1)}
 .art.open{opacity:0;transform:scale(1.025)}
 .scene.is-open .art.closed{opacity:0;transform:scale(1.025)}
 .scene.is-open .art.open{opacity:1;transform:scale(1)}
-/* The transparent hit target is aligned to the wax seal in the generated cover artwork. */
-.seal-target{position:absolute;left:50%;top:59.8%;width:min(19vw,118px);aspect-ratio:1;transform:translate(-50%,-50%);border:0;border-radius:50%;background:transparent;cursor:grab;touch-action:none;z-index:3;outline:none}
+.seal-target{position:absolute;left:50%;top:59.8%;width:min(19vw,118px);aspect-ratio:1;transform:translate(-50%,-50%);border:0;border-radius:50%;background:transparent;cursor:grab;touch-action:none;z-index:5;outline:none}
 .seal-target:focus-visible{outline:2px solid var(--gold);outline-offset:5px}
 .scene.is-dragging .seal-target{cursor:grabbing}
-.drag-hint{position:absolute;left:50%;top:86.3%;transform:translateX(-50%);width:max-content;max-width:90%;font:italic clamp(13px,3.4vw,20px) Georgia,serif;color:#5b281d;text-align:center;pointer-events:none;z-index:2;text-shadow:0 1px 5px #fff7e9}
-.drag-hint span{display:block;margin-top:5px;font:600 9px Arial,sans-serif;letter-spacing:.19em;text-transform:uppercase}
+.drag-hint{position:absolute;left:50%;top:83%;transform:translateX(-50%);width:min(90%,430px);padding:15px 12px 12px;text-align:center;color:#612d25;z-index:3;pointer-events:none;background:linear-gradient(180deg,rgba(247,233,214,0),rgba(247,233,214,.94) 22%,rgba(247,233,214,.94) 85%,rgba(247,233,214,0));font:italic clamp(21px,5vw,29px)/1.05 "Cormorant Garamond",serif;text-shadow:0 1px 5px #fff7e9}
+.drag-hint span{display:block;margin-top:7px;font:600 9px "DM Sans",sans-serif;letter-spacing:.2em;text-transform:uppercase}
 .scene.is-open .drag-hint{opacity:0;transition:opacity .25s}
-.open-note{position:absolute;left:50%;bottom:max(22px,env(safe-area-inset-bottom));transform:translateX(-50%) translateY(12px);opacity:0;pointer-events:none;z-index:4;padding:13px 22px;border:1px solid rgba(182,138,76,.65);background:rgba(255,249,238,.92);color:var(--wine);font:600 10px Arial,sans-serif;letter-spacing:.17em;text-transform:uppercase;white-space:nowrap;transition:opacity .5s,transform .5s}
-.scene.is-open .open-note{opacity:1;pointer-events:auto;transform:translateX(-50%) translateY(0)}
-.open-note a{color:inherit;text-decoration:none}
-@media(min-aspect-ratio:4/5){.art{object-fit:contain;background:#f3e5d1}.seal-target{top:59.8%;width:min(12vw,118px)}}
-@media(prefers-reduced-motion:reduce){.art,.open-note{transition:none}}
+.love-note{position:absolute;z-index:4;left:50%;top:43.5%;width:min(76%,610px);transform:translate(-50%,-50%) translateY(12px);opacity:0;text-align:center;pointer-events:none;color:#642535;transition:opacity .8s ease .3s,transform .8s ease .3s}
+.scene.is-open .love-note{opacity:1;transform:translate(-50%,-50%) translateY(0)}
+.love-note .eyebrow{font:600 clamp(8px,1.8vw,10px) "DM Sans",sans-serif;letter-spacing:.28em;text-transform:uppercase;color:#a27a42}
+.love-note h1{font:clamp(34px,8vw,58px)/.98 "Great Vibes",cursive;font-weight:400;margin:10px 0 8px;color:var(--wine)}
+.love-note p{font:italic clamp(16px,3.8vw,23px)/1.25 "Cormorant Garamond",serif;margin:0 auto;max-width:480px;color:#57362e}
+.love-note .signature{font:600 clamp(8px,1.8vw,10px) "DM Sans",sans-serif;letter-spacing:.25em;text-transform:uppercase;color:#98703b;margin-top:13px}
+.next-step{position:absolute;z-index:6;left:50%;bottom:max(28px,env(safe-area-inset-bottom));transform:translate(-50%,18px);opacity:0;pointer-events:none;transition:opacity .6s ease .7s,transform .6s ease .7s;white-space:nowrap}
+.scene.is-open .next-step{opacity:1;pointer-events:auto;transform:translate(-50%,0)}
+.next-step a{display:inline-flex;align-items:center;gap:13px;padding:15px 23px;background:rgba(255,249,239,.95);border:1px solid rgba(182,138,76,.8);color:var(--wine);text-decoration:none;font:600 9px "DM Sans",sans-serif;letter-spacing:.19em;text-transform:uppercase;box-shadow:0 8px 28px rgba(69,38,27,.12)}
+.next-step a:active{transform:translateY(1px)}
+@media(min-aspect-ratio:4/5){.art{object-fit:contain;background:var(--paper)}.seal-target{top:59.8%;width:min(12vw,118px)}}
+@media(max-width:520px){.love-note{top:43%;width:75%}.love-note h1{margin:7px 0}.love-note p{font-size:clamp(15px,4vw,20px)}.next-step a{padding:14px 18px;font-size:8px}}
+@media(prefers-reduced-motion:reduce){.art,.love-note,.next-step{transition:none}}
 </style>
 </head>
 <body>
 <main class="scene" id="scene" aria-label="Piyamahi wedding invitation envelope">
   <img class="art closed" src="assets/envelope-closed.webp" alt="Piyamahi wedding invitation sealed with a burgundy P heart M wax seal" fetchpriority="high">
-  <img class="art open" src="assets/envelope-open.webp" alt="The Piyamahi invitation envelope opened to reveal the invitation card">
+  <img class="art open" src="assets/envelope-open.webp" alt="The Piyamahi invitation envelope opened to reveal a card">
   <button class="seal-target" id="seal" aria-label="Drag the wax seal to open the invitation"></button>
-  <div class="drag-hint" id="hint">Drag the wax seal to open<span>Touch and pull the seal</span></div>
-  <div class="open-note"><a href="story.html">Continue to our story&nbsp; →</a></div>
+  <div class="drag-hint" id="hint">A little pull, a beautiful beginning<span>Drag the wax seal to open</span></div>
+  <section class="love-note" aria-live="polite">
+    <div class="eyebrow">Two hearts · One beautiful beginning</div>
+    <h1>Our story, our forever</h1>
+    <p>Some journeys are meant to find each other. Somewhere between a thousand moments, two hearts found a home in one another.</p>
+    <div class="signature">With love, Mahesh &amp; Priya</div>
+  </section>
+  <div class="next-step"><a href="invitation.html">Continue to the invitation <span aria-hidden="true">→</span></a></div>
 </main>
 <script>
 (() => {
   const scene=document.getElementById('scene');
   const seal=document.getElementById('seal');
-  const hint=document.getElementById('hint');
-  let active=false, startX=0, startY=0, pointerId=null, done=false;
+  let active=false,startX=0,startY=0,pointerId=null,done=false;
   const finish=()=>{
     if(done)return;
     done=true;active=false;
     scene.classList.remove('is-dragging');
     scene.classList.add('is-open');
     seal.style.display='none';
-    hint.setAttribute('aria-hidden','true');
   };
   seal.addEventListener('pointerdown',e=>{
     if(done)return;
@@ -63,7 +77,7 @@ body{font-family:Georgia,"Times New Roman",serif}
     const dx=e.clientX-startX,dy=e.clientY-startY;
     seal.style.translate=`${dx}px ${dy}px`;
     seal.style.rotate=`${dx*.12}deg`;
-    if(Math.hypot(dx,dy)>54)finish();
+    if(Math.hypot(dx,dy)>48)finish();
   });
   const release=e=>{
     if(!active||e.pointerId!==pointerId)return;
