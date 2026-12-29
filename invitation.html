@@ -3,52 +3,133 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#f6efe5">
-<meta name="description" content="The wedding invitation of Mahesh and Priya — Piyamahi.">
-<title>Piyamahi — Wedding Invitation</title>
+<meta name="theme-color" content="#32151d">
+<meta name="description" content="A celebration of love — the wedding invitation of Mahesh and Priya.">
+<title>Piyamahi — A Celebration of Love</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@400;500;600&family=Great+Vibes&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&family=Great+Vibes&display=swap" rel="stylesheet">
 <style>
-:root{--paper:#f6efe5;--paper2:#fffaf2;--wine:#762437;--gold:#b68a4c;--ink:#4b2a22;--muted:#816b60;--line:#dfcdb5}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% 0%,#fffaf2 0%,var(--paper) 58%,#ead9c7 100%);color:var(--ink);font-family:"Cormorant Garamond",serif;padding:24px 16px 40px}
-.sheet{width:min(100%,720px);margin:0 auto;background:rgba(255,250,242,.9);border:1px solid var(--gold);outline:1px solid rgba(182,138,76,.25);outline-offset:7px;padding:clamp(30px,7vw,66px) clamp(22px,7vw,70px);text-align:center;position:relative;box-shadow:0 24px 70px rgba(69,38,27,.12)}
-.sheet:before,.sheet:after{content:"✧";position:absolute;color:var(--gold);font-size:25px}.sheet:before{top:14px;left:18px}.sheet:after{bottom:14px;right:18px}
-.om{font-size:28px;color:var(--gold);margin-bottom:12px}.eyebrow{font:600 9px "DM Sans",sans-serif;letter-spacing:.3em;text-transform:uppercase;color:var(--gold)}
-h1{font:clamp(65px,13vw,100px)/.95 "Great Vibes",cursive;color:var(--wine);font-weight:400;margin:15px 0 4px}
-.names{font:600 11px "DM Sans",sans-serif;letter-spacing:.3em;text-transform:uppercase;color:var(--muted);margin:16px 0 25px}.names span{color:var(--gold);font-size:20px;margin:0 10px}
-.rule{display:flex;align-items:center;gap:13px;justify-content:center;color:var(--gold);margin:24px 0}.rule:before,.rule:after{content:"";height:1px;width:70px;background:var(--gold)}
-.invite-copy{font:italic clamp(20px,4vw,27px)/1.35 "Cormorant Garamond",serif;max-width:530px;margin:0 auto;color:#60443b}
-.detail-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:30px 0}
-.detail{border:1px solid var(--line);padding:20px 12px;background:#fffdf8}
-.detail .label{font:600 8px "DM Sans",sans-serif;letter-spacing:.23em;text-transform:uppercase;color:var(--gold)}
-.detail strong{display:block;font:500 23px "Cormorant Garamond",serif;color:var(--wine);margin-top:8px}
-.detail small{display:block;font:10px "DM Sans",sans-serif;color:var(--muted);margin-top:5px}
-.note{font:italic 17px "Cormorant Garamond";color:var(--muted);margin:20px auto 0}
-.actions{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:30px}
-.actions a{display:inline-block;padding:13px 18px;text-decoration:none;font:600 9px "DM Sans",sans-serif;letter-spacing:.13em;text-transform:uppercase}
-.primary{background:var(--wine);color:#fff8f1}.secondary{border:1px solid var(--gold);color:var(--wine)}
-footer{font:9px "DM Sans",sans-serif;letter-spacing:.15em;color:var(--muted);margin-top:35px;text-transform:uppercase}
-@media(max-width:480px){body{padding:18px 13px 30px}.detail-grid{grid-template-columns:1fr}.detail{padding:16px 12px}.sheet{padding-top:38px}}
+:root{--wine:#641f32;--wine2:#351720;--gold:#c9a56b;--gold2:#ead7ae;--paper:#f7efe3;--ink:#442923;--muted:#806a5d;--line:#dfc9a8}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font-family:"Cormorant Garamond",serif}
+a{color:inherit;text-decoration:none}button{font:inherit}
+.intro{min-height:88svh;position:relative;display:grid;place-items:center;text-align:center;overflow:hidden;color:#fff4df;background:radial-gradient(ellipse at 50% 42%,#71394a 0%,#421e2b 48%,#24131b 100%);padding:50px 22px}
+.intro:before{content:"";position:absolute;inset:17px;border:1px solid rgba(201,165,107,.48);pointer-events:none}
+.intro:after{content:"";position:absolute;inset:25px;border:1px solid rgba(201,165,107,.2);pointer-events:none}
+.glow{position:absolute;width:70vw;height:70vw;max-width:650px;max-height:650px;border-radius:50%;background:radial-gradient(circle,rgba(227,184,111,.13),transparent 68%);filter:blur(5px);animation:breathe 7s ease-in-out infinite}
+@keyframes breathe{50%{transform:scale(1.12);opacity:.65}}
+.sparkles{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.sparkles i{position:absolute;width:3px;height:3px;border-radius:50%;background:#f5dca7;box-shadow:0 0 12px 3px rgba(236,194,123,.38);opacity:0;animation:float 8s linear infinite}
+.sparkles i:nth-child(1){left:12%;top:80%;animation-delay:0s}.sparkles i:nth-child(2){left:25%;top:70%;animation-delay:2s}.sparkles i:nth-child(3){left:39%;top:90%;animation-delay:4s}.sparkles i:nth-child(4){left:62%;top:82%;animation-delay:1s}.sparkles i:nth-child(5){left:78%;top:74%;animation-delay:3s}.sparkles i:nth-child(6){left:90%;top:91%;animation-delay:5s}.sparkles i:nth-child(7){left:51%;top:68%;animation-delay:6s}.sparkles i:nth-child(8){left:7%;top:58%;animation-delay:3.5s}
+@keyframes float{0%{transform:translateY(30px) scale(.5);opacity:0}20%{opacity:.9}85%{opacity:.65}100%{transform:translateY(-330px) scale(1.2);opacity:0}}
+.intro-content{position:relative;z-index:1;max-width:650px}
+.ganesh{font-size:clamp(43px,8vw,65px);color:var(--gold);line-height:1;margin-bottom:17px;text-shadow:0 0 24px #d6ad7040}
+.sanskrit{font:500 12px "DM Sans",sans-serif;letter-spacing:.18em;color:#e9d2a6}
+.intro-kicker{font:600 9px "DM Sans",sans-serif;letter-spacing:.34em;text-transform:uppercase;color:var(--gold);margin:28px 0 13px}
+.intro h1{font:clamp(76px,15vw,130px)/.9 "Great Vibes",cursive;font-weight:400;color:#f9e9cb;margin:0;text-shadow:0 8px 30px #130a0c70}
+.intro-names{font:600 10px "DM Sans",sans-serif;letter-spacing:.36em;text-transform:uppercase;color:#e9d5b4;margin:22px 0}
+.intro-names b{font:26px "Cormorant Garamond";color:var(--gold);padding:0 12px}
+.intro-copy{font:italic clamp(20px,4vw,27px)/1.25 "Cormorant Garamond";color:#f1dfc4;max-width:470px;margin:0 auto 30px}
+.scroll-cue{display:inline-flex;align-items:center;gap:12px;border:1px solid rgba(201,165,107,.8);padding:14px 22px;color:#f6e8cf;font:600 9px "DM Sans",sans-serif;letter-spacing:.2em;text-transform:uppercase;background:#ffffff08;transition:.25s}
+.scroll-cue:hover{background:#c9a56b;color:#32151d}
+.scroll-cue span{font-size:15px}
+.frame{width:min(100% - 34px,900px);margin:0 auto;position:relative}
+.section{padding:78px 0;text-align:center;position:relative}
+.section:before{content:"";position:absolute;top:30px;left:50%;width:42px;height:1px;background:var(--gold);transform:translateX(-50%)}
+.eyebrow{font:600 9px "DM Sans",sans-serif;letter-spacing:.3em;text-transform:uppercase;color:#a27b45}
+h2{font:clamp(48px,9vw,76px)/1 "Great Vibes",cursive;color:var(--wine);font-weight:400;margin:12px 0 17px}
+.lead{font:italic clamp(20px,4vw,26px)/1.4 "Cormorant Garamond";max-width:610px;margin:0 auto;color:#71584c}
+.divider{display:flex;justify-content:center;align-items:center;gap:13px;color:var(--gold);margin:28px 0;font-size:20px}
+.divider:before,.divider:after{content:"";width:70px;height:1px;background:var(--line)}
+.count-card{width:min(100%,620px);margin:35px auto 0;padding:30px 22px;background:linear-gradient(145deg,#fffaf1,#f0e1cd);border:1px solid var(--line);outline:1px solid #dfc9a855;outline-offset:6px}
+.count-card strong{display:block;font:italic 28px "Cormorant Garamond";color:var(--wine);margin-bottom:7px}
+.count-card p{font:11px "DM Sans";letter-spacing:.08em;color:var(--muted);margin:0}
+.events{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:36px}
+.event{position:relative;padding:30px 18px 27px;background:linear-gradient(160deg,#fffaf2,#f0e2d1);border:1px solid var(--line);min-height:220px;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.event:before{content:"";position:absolute;inset:7px;border:1px solid #e7d5b9;pointer-events:none}
+.event-icon{font-size:29px;color:var(--gold);margin-bottom:12px}
+.event h3{font:italic 29px "Cormorant Garamond";color:var(--wine);margin:0 0 8px}
+.event p{font:9px/1.7 "DM Sans";letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:0}
+.location{display:grid;grid-template-columns:1fr 1fr;align-items:stretch;gap:0;margin-top:36px;text-align:left;background:#fffaf2;border:1px solid var(--line)}
+.location-art{min-height:280px;background:radial-gradient(circle at 50% 40%,#9b6a53,#58313a 75%,#351d28);display:grid;place-items:center;color:#e8c88f;position:relative;overflow:hidden}
+.location-art:before,.location-art:after{content:"✧";position:absolute;color:#e8c88f88;font-size:90px}.location-art:before{top:12px;left:20px}.location-art:after{bottom:12px;right:20px}
+.location-art span{font-size:72px;text-shadow:0 0 28px #e8c88f66}
+.location-copy{padding:35px 30px;display:flex;flex-direction:column;justify-content:center}
+.location-copy h3{font:italic 34px "Cormorant Garamond";color:var(--wine);margin:10px 0}
+.location-copy p{font:12px/1.8 "DM Sans";color:var(--muted);margin:0}
+.wishes{margin:0 auto 80px;padding:55px 25px;background:var(--wine2);color:#fff1d9;text-align:center;position:relative;overflow:hidden}
+.wishes:before{content:"";position:absolute;inset:12px;border:1px solid #c9a56b77}
+.wishes h2{color:#f4dfba;margin-top:8px}
+.wishes p{font:italic 21px "Cormorant Garamond";color:#e9d5bc;margin:0 auto;max-width:520px}
+.wishes .divider{color:var(--gold2)}
+.wishes a{display:inline-block;margin-top:24px;border:1px solid var(--gold);padding:13px 21px;font:600 9px "DM Sans";letter-spacing:.17em;text-transform:uppercase;color:#fff1d9}
+footer{text-align:center;padding:0 20px 38px;color:var(--muted);font:9px "DM Sans";letter-spacing:.18em;text-transform:uppercase}
+footer strong{display:block;font:38px "Great Vibes";letter-spacing:0;color:var(--wine);margin-bottom:8px}
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .8s ease,transform .8s ease}.reveal.visible{opacity:1;transform:none}
+@media(max-width:680px){.intro{min-height:88svh}.section{padding:64px 0}.events{grid-template-columns:1fr}.event{min-height:175px}.location{grid-template-columns:1fr}.location-art{min-height:190px}.location-copy{padding:28px 24px}.wishes{margin-bottom:55px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.glow,.sparkles i{animation:none}.reveal{opacity:1;transform:none;transition:none}}
 </style>
 </head>
 <body>
-<main class="sheet">
-  <div class="om">ॐ</div>
-  <div class="eyebrow">With the blessings of our families</div>
-  <h1>Piyamahi</h1>
-  <div class="names">Mahesh <span>♡</span> Priya</div>
-  <div class="rule">❧</div>
-  <p class="invite-copy">Together with our families, we would be delighted to have you join us as we celebrate the beginning of our forever.</p>
-  <div class="detail-grid">
-    <section class="detail"><div class="label">The celebration</div><strong>Date &amp; time</strong><small>To be announced</small></section>
-    <section class="detail"><div class="label">The venue</div><strong>Wedding venue</strong><small>Details to follow</small></section>
+<header class="intro">
+  <div class="glow"></div>
+  <div class="sparkles" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <div class="intro-content">
+    <div class="ganesh" aria-hidden="true">ॐ गणेशाय नमः</div>
+    <div class="sanskrit">॥ श्री गणेशाय नमः ॥</div>
+    <div class="intro-kicker">A celebration of love</div>
+    <h1>Piyamahi</h1>
+    <div class="intro-names">Mahesh <b>♡</b> Priya</div>
+    <p class="intro-copy">Two hearts, two journeys, one beautiful beginning. With the blessings of our families, we invite you to celebrate our forever.</p>
+    <a class="scroll-cue" href="#celebration">Explore the invitation <span>↓</span></a>
   </div>
-  <p class="note">Your presence and blessings will make our day truly special.</p>
-  <div class="actions">
-    <a class="primary" href="story.html">Discover our story →</a>
-    <a class="secondary" href="./">Back to the envelope</a>
-  </div>
-  <footer>Made with love · Piyamahi</footer>
+</header>
+<main>
+  <section class="section frame reveal" id="celebration">
+    <div class="eyebrow">Save the date</div>
+    <h2>The celebration begins</h2>
+    <p class="lead">A new chapter, a lifetime of togetherness, and memories waiting to be made with the people we love.</p>
+    <div class="divider">❧</div>
+    <div class="count-card">
+      <strong>Our special day</strong>
+      <p>Wedding date and celebration time will be announced soon.</p>
+    </div>
+  </section>
+  <section class="section frame reveal">
+    <div class="eyebrow">The festivities</div>
+    <h2>Moments to celebrate</h2>
+    <p class="lead">Every gathering is more special when shared with you.</p>
+    <div class="events">
+      <article class="event"><div class="event-icon">✧</div><h3>Pre-wedding</h3><p>Celebration details<br>to be announced</p></article>
+      <article class="event"><div class="event-icon">❀</div><h3>The wedding</h3><p>Date &amp; ceremony details<br>to be announced</p></article>
+      <article class="event"><div class="event-icon">♧</div><h3>Reception</h3><p>Time &amp; details<br>to be announced</p></article>
+    </div>
+  </section>
+  <section class="section frame reveal">
+    <div class="eyebrow">Join us</div>
+    <h2>Where we celebrate</h2>
+    <p class="lead">We look forward to welcoming you and celebrating together.</p>
+    <div class="location">
+      <div class="location-art" aria-hidden="true"><span>✧</span></div>
+      <div class="location-copy"><div class="eyebrow">Venue &amp; directions</div><h3>A place to remember</h3><p>Venue address and map directions will be shared with the confirmed celebration details.</p></div>
+    </div>
+  </section>
+  <section class="wishes frame reveal">
+    <div class="eyebrow" style="color:#d9bd8b">With love and gratitude</div>
+    <h2>Your presence is our present</h2>
+    <p>Until we celebrate together, keep us in your thoughts and blessings. We cannot wait to share this beautiful day with you.</p>
+    <div class="divider">♡</div>
+    <a href="story.html">Read our story</a>
+  </section>
 </main>
+<footer><strong>Piyamahi</strong>Made with love · Mahesh &amp; Priya</footer>
+<script>
+(() => {
+  const items=document.querySelectorAll('.reveal');
+  if(!('IntersectionObserver' in window)){items.forEach(x=>x.classList.add('visible'));return;}
+  const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('visible');observer.unobserve(entry.target);}}),{threshold:.12});
+  items.forEach(item=>observer.observe(item));
+})();
+</script>
 </body>
 </html>
